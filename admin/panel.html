@@ -871,7 +871,7 @@
             </div>
 
             <div class="card-note">
-              Según Balance General
+              Total acumulado
             </div>
 
           </div>
@@ -896,7 +896,7 @@
             </div>
 
             <div class="card-note">
-              Según Balance General
+              Total acumulado
             </div>
 
           </div>
@@ -921,7 +921,7 @@
             </div>
 
             <div class="card-note">
-              Según Balance General
+              Total acumulado
             </div>
 
           </div>
@@ -941,12 +941,12 @@
 
             </div>
 
-            <div class="card-value">
+            <div class="card-value" id="resumenCaja">
               S/ 0.00
             </div>
 
             <div class="card-note">
-              Saldo actual
+              Dinero en el banco
             </div>
 
           </div>
@@ -1662,7 +1662,8 @@
       const tarjetas = {
         ingresos: porId("resumenIngresos"),
         egresos: porId("resumenEgresos"),
-        balance: porId("resumenBalance")
+        balance: porId("resumenBalance"),
+        caja: porId("resumenCaja")
       };
       const estado = porId("estadoResumen");
 

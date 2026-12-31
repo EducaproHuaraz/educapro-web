@@ -97,14 +97,17 @@ export async function onRequest(context) {
     accion === "registrarPago" &&
     solicitud.datos &&
     typeof solicitud.datos === "object";
+  const esBusqueda =
+    accion === "buscarAlumno" &&
+    /^[0-9A-Z]{8,12}$/.test(solicitud.datos?.dni || "");
 
-  if (!esResumen && !esPago) {
+  if (!esResumen && !esPago && !esBusqueda) {
     return json({ ok: false, mensaje: "Datos de solicitud inválidos." }, 400);
   }
 
-  // El resumen usa su propio script de Google; los pagos, el de siempre
-  const url = esResumen ? env.RESUMEN_API_URL : env.FINANZAS_API_URL;
-  const secreto = esResumen ? env.RESUMEN_SECRET : env.FINANZAS_API_SECRET;
+  // Las consultas usan el script de solo lectura; los pagos, el de siempre
+  const url = !esPago ? env.RESUMEN_API_URL : env.FINANZAS_API_URL;
+  const secreto = !esPago ? env.RESUMEN_SECRET : env.FINANZAS_API_SECRET;
 
   if (!url || !secreto) {
     return json({
@@ -122,7 +125,7 @@ export async function onRequest(context) {
       body: JSON.stringify({
         secreto,
         accion,
-        datos: esPago ? solicitud.datos : {}
+        datos: esResumen ? {} : solicitud.datos
       })
     });
 
@@ -140,6 +143,6 @@ export async function onRequest(context) {
     return json({
       ok: false,
       mensaje: "No se pudo conectar con Google Apps Script."
-    }, 502);
+    }, 500);
   }
 }

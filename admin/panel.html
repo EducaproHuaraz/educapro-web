@@ -449,6 +449,17 @@
       background: transparent;
     }
 
+    .buscador { display: flex; gap: 10px; margin-bottom: 14px; }
+    .buscador input { flex: 1; max-width: 280px; min-width: 0; padding: 11px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    .buscador button { padding: 11px 18px; border: none; border-radius: 8px; background: #174b78; color: white; font-weight: 600; cursor: pointer; }
+    #estadoAlumno { font-size: 13px; color: #c24141; }
+    #contactoAlumno { margin: 6px 0 14px; font-size: 13px; color: #64748b; }
+    .tabla-alumno { overflow-x: auto; border: 1px solid #edf1f5; border-radius: 10px; }
+    .tabla-alumno table { width: 100%; min-width: 900px; border-collapse: collapse; font-size: 13px; }
+    .tabla-alumno th, .tabla-alumno td { padding: 11px; text-align: left; border-bottom: 1px solid #eef2f6; }
+    .tabla-alumno th { font-size: 11px; color: #64748b; background: #f8fafc; }
+    #totalAlumno { margin-top: 14px; text-align: right; font-weight: 700; }
+
     /* =========================
        LOADING
     ========================= */
@@ -709,6 +720,12 @@
 
           <span>Caja</span>
 
+        </button>
+
+
+        <button type="button" class="menu-item" id="menuAlumnos">
+          <span class="menu-icon">🔎</span>
+          <span>Alumnos</span>
         </button>
 
 
@@ -1331,7 +1348,7 @@
 
       <div>
         <label for="dniIngreso">DNI del alumno</label>
-        <input id="dniIngreso" name="dni" type="text" maxlength="8" pattern="[0-9]{8}" title="El DNI debe tener 8 dígitos" inputmode="numeric" placeholder="Ingresa el DNI" required style="width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;">
+        <input id="dniIngreso" name="dni" type="text" maxlength="12" pattern="[0-9A-Z]{8,12}" title="De 8 a 12 caracteres" placeholder="Ingresa el DNI" required style="width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;">
       </div>
 
       <div>
@@ -1565,6 +1582,39 @@
 
 </div>
 
+<!-- VISTA ALUMNOS -->
+<div id="alumnosView" style="display:none;">
+
+  <div class="welcome">
+    <h2>Alumnos</h2>
+    <p>Busca por DNI las matrículas, certificados y pagos.</p>
+  </div>
+
+  <div class="section">
+    <form id="formBuscarAlumno" class="buscador">
+      <input id="dniBuscar" type="text" maxlength="12" pattern="[0-9A-Z]{8,12}" title="De 8 a 12 caracteres" placeholder="DNI o carné de extranjería" aria-label="DNI o carné de extranjería" required>
+      <button type="submit">Buscar</button>
+    </form>
+
+    <p id="estadoAlumno" role="status"></p>
+
+    <div id="resultadoAlumno" style="display:none;">
+      <h3 id="nombreAlumno"></h3>
+      <p id="contactoAlumno"></p>
+      <div class="tabla-alumno">
+        <table>
+          <thead>
+            <tr><th>CURSO</th><th>MATRÍCULA</th><th>CERTIFICADO</th><th>FECHA DE PAGO</th><th>MONTO</th><th>MÉTODO</th><th>OPERACIÓN</th><th>COLABORADOR</th></tr>
+          </thead>
+          <tbody id="filasAlumno"></tbody>
+        </table>
+      </div>
+      <p id="totalAlumno"></p>
+    </div>
+  </div>
+
+</div>
+
       </section>
 
     </main>
@@ -1630,7 +1680,8 @@
 
     const vistas = {
       menuInicio: "dashboardView",
-      menuIngresos: "ingresosView"
+      menuIngresos: "ingresosView",
+      menuAlumnos: "alumnosView"
     };
 
     function mostrarVista(menuId) {
@@ -1698,6 +1749,93 @@
     }
 
 
+    // BUSCADOR DE ALUMNOS
+
+    porId("dniBuscar").addEventListener("input", function() {
+      this.value = this.value.toUpperCase().replace(/[^0-9A-Z]/g, "");
+    });
+
+    porId("formBuscarAlumno").addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const boton = this.querySelector("button");
+      const estado = porId("estadoAlumno");
+
+      boton.disabled = true;
+      porId("resultadoAlumno").style.display = "none";
+      estado.textContent = "Buscando...";
+
+      try {
+        const respuesta = await fetch("/api/finanzas", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({
+            accion: "buscarAlumno",
+            datos: { dni: porId("dniBuscar").value }
+          })
+        });
+
+        if (respuesta.status === 401) {
+          window.location.href = "/admin/";
+          return;
+        }
+
+        const resultado = await respuesta.json().catch(() => null);
+
+        if (!resultado || !resultado.ok || !Array.isArray(resultado.filas)) {
+          estado.textContent =
+            (resultado && resultado.mensaje) || "No se pudo hacer la búsqueda.";
+          return;
+        }
+
+        mostrarAlumno(resultado);
+        estado.textContent = "";
+      } catch (error) {
+        console.error(error);
+        estado.textContent = "No se pudo conectar con el servidor.";
+      } finally {
+        boton.disabled = false;
+      }
+    });
+
+    // Se usa textContent porque los datos vienen de un formulario público
+    function mostrarAlumno({ alumno, filas }) {
+      porId("nombreAlumno").textContent = alumno.nombre || "(sin nombre)";
+      porId("contactoAlumno").textContent = [
+        "DNI " + alumno.dni, alumno.telefono, alumno.correo, alumno.ciudad
+      ].filter(Boolean).join(" · ");
+
+      const cuerpo = porId("filasAlumno");
+      cuerpo.textContent = "";
+      let total = 0;
+      let sinMonto = 0;
+
+      for (const f of filas) {
+        const tieneMonto = typeof f.monto === "number";
+        if (tieneMonto) total += f.monto;
+        else if (f.fechaPago !== undefined) sinMonto++;
+
+        const fila = cuerpo.insertRow();
+        [
+          f.curso,
+          f.fechaMatricula,
+          [f.codigo, f.estado].filter(Boolean).join(" · "),
+          f.fechaPago === undefined ? "Sin pago registrado" : f.fechaPago,
+          tieneMonto ? formatoSoles(f.monto) : "",
+          f.metodo,
+          f.operacion,
+          f.colaborador
+        ].forEach((valor) => fila.insertCell().textContent = valor || "—");
+      }
+
+      porId("totalAlumno").textContent =
+        "Total pagado: " + formatoSoles(total) +
+        (sinMonto ? " (" + sinMonto + " pago(s) con monto ilegible)" : "");
+      porId("resultadoAlumno").style.display = "block";
+    }
+
+
     // FORMULARIO NUEVO INGRESO
 
     // Fecha local (toISOString usaría UTC y en Perú adelanta el día por la noche)
@@ -1735,7 +1873,7 @@
     });
 
     porId("dniIngreso").addEventListener("input", function() {
-      this.value = this.value.replace(/\D/g, "");
+      this.value = this.value.toUpperCase().replace(/[^0-9A-Z]/g, "");
     });
 
     verificarSesion();

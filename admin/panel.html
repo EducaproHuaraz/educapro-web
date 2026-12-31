@@ -847,6 +847,8 @@
 
         <!-- TARJETAS -->
 
+        <p id="estadoResumen" role="status" style="font-size:13px;margin-bottom:12px;color:#c24141;"></p>
+
         <div class="cards">
 
 
@@ -864,12 +866,12 @@
 
             </div>
 
-            <div class="card-value">
+            <div class="card-value" id="resumenIngresos">
               S/ 0.00
             </div>
 
             <div class="card-note">
-              Este mes
+              Según Balance General
             </div>
 
           </div>
@@ -889,12 +891,12 @@
 
             </div>
 
-            <div class="card-value">
+            <div class="card-value" id="resumenEgresos">
               S/ 0.00
             </div>
 
             <div class="card-note">
-              Este mes
+              Según Balance General
             </div>
 
           </div>
@@ -914,12 +916,12 @@
 
             </div>
 
-            <div class="card-value">
+            <div class="card-value" id="resumenBalance">
               S/ 0.00
             </div>
 
             <div class="card-note">
-              Resultado del mes
+              Según Balance General
             </div>
 
           </div>
@@ -1605,6 +1607,8 @@
           .getElementById("app")
           .style.display = "flex";
 
+        cargarResumen();
+
       } catch (error) {
 
         window.location.href =
@@ -1638,8 +1642,59 @@
     }
 
     Object.keys(vistas).forEach(function(menuId) {
-      porId(menuId).addEventListener("click", () => mostrarVista(menuId));
+      porId(menuId).addEventListener("click", function() {
+        mostrarVista(menuId);
+        if (menuId === "menuInicio") cargarResumen();
+      });
     });
+
+
+    // TARJETAS DE INICIO (datos de BALANCE GENERAL)
+
+    function formatoSoles(numero) {
+      return "S/ " + Number(numero).toLocaleString("es-PE", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    async function cargarResumen() {
+      const tarjetas = {
+        ingresos: porId("resumenIngresos"),
+        egresos: porId("resumenEgresos"),
+        balance: porId("resumenBalance")
+      };
+      const estado = porId("estadoResumen");
+
+      estado.textContent = "";
+      Object.values(tarjetas).forEach((t) => t.textContent = "...");
+
+      try {
+        const respuesta = await fetch("/api/finanzas", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({ accion: "obtenerResumen" })
+        });
+
+        const resultado = await respuesta.json();
+
+        const completo = resultado.ok && Object.keys(tarjetas)
+          .every((clave) => typeof resultado[clave] === "number");
+
+        if (!completo) {
+          throw new Error(resultado.mensaje || "Respuesta incompleta.");
+        }
+
+        for (const [clave, tarjeta] of Object.entries(tarjetas)) {
+          tarjeta.textContent = formatoSoles(resultado[clave]);
+        }
+      } catch (error) {
+        Object.values(tarjetas).forEach((t) => t.textContent = "—");
+        estado.textContent =
+          "No se pudo cargar el resumen: " + error.message;
+      }
+    }
 
 
     // FORMULARIO NUEVO INGRESO

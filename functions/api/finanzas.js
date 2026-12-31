@@ -1,4 +1,3 @@
-
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -84,13 +83,6 @@ export async function onRequest(context) {
     return json({ ok: false, mensaje: "Sesión no válida." }, 401);
   }
 
-  if (!env.FINANZAS_API_URL || !env.FINANZAS_API_SECRET) {
-    return json({
-      ok: false,
-      mensaje: "Falta configurar la conexión financiera."
-    }, 500);
-  }
-
   let solicitud;
 
   try {
@@ -99,24 +91,38 @@ export async function onRequest(context) {
     return json({ ok: false, mensaje: "Solicitud JSON inválida." }, 400);
   }
 
-  if (
-    solicitud?.accion !== "registrarPago" ||
-    !solicitud?.datos ||
-    typeof solicitud.datos !== "object"
-  ) {
+  const accion = solicitud?.accion;
+  const esResumen = accion === "obtenerResumen";
+  const esPago =
+    accion === "registrarPago" &&
+    solicitud.datos &&
+    typeof solicitud.datos === "object";
+
+  if (!esResumen && !esPago) {
     return json({ ok: false, mensaje: "Datos de solicitud inválidos." }, 400);
   }
 
+  // El resumen usa su propio script de Google; los pagos, el de siempre
+  const url = esResumen ? env.RESUMEN_API_URL : env.FINANZAS_API_URL;
+  const secreto = esResumen ? env.RESUMEN_SECRET : env.FINANZAS_API_SECRET;
+
+  if (!url || !secreto) {
+    return json({
+      ok: false,
+      mensaje: "Falta configurar la conexión financiera."
+    }, 500);
+  }
+
   try {
-    const respuestaGoogle = await fetch(env.FINANZAS_API_URL, {
+    const respuestaGoogle = await fetch(url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        secreto: env.FINANZAS_API_SECRET,
-        accion: "registrarPago",
-        datos: solicitud.datos
+        secreto,
+        accion,
+        datos: esPago ? solicitud.datos : {}
       })
     });
 
@@ -125,7 +131,7 @@ export async function onRequest(context) {
     if (!resultado.ok) {
       return json({
         ok: false,
-        mensaje: resultado.mensaje || "No se pudo registrar el pago."
+        mensaje: resultado.mensaje || "No se pudo completar la solicitud."
       }, 400);
     }
 

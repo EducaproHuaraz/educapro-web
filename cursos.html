@@ -1,493 +1,456 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Cursos | EducaPro</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="css/cursos.css">
-
 </head>
-<!-- ===========================
-MODAL DE CURSOS
-=========================== -->
 
-<div id="modalCurso" class="modal">
-
-    <div class="modal-box">
-
-        <button class="cerrar-modal" onclick="cerrarModal()">
-            ✕
-        </button>
-
-        <span class="modal-badge">
-            ⭐ Programa de Especialización
-        </span>
-
-        <h2 id="tituloCurso"></h2>
-
-        <p id="descripcionCurso"></p>
-        <div class="precio-curso">
-
-    <span class="texto-precio">
-        Inversión
-    </span>
-
-    <h2>S/ 39</h2>
-
-    <small>
-        Pago único por certificación + Curso Grabado
-    </small>
-    <small>
-        Acceso inmediato después de la matrícula
-    </small>
-
-</div>
-        <div class="modal-info">
-
-            <div class="info-item">
-
-                <div class="icono">📚</div>
-
-                <div>
-
-                    <strong>Modalidad</strong>
-
-                    <span id="modalidadCurso"></span>
-
-                </div>
-
-            </div>
-
-            <div class="info-item">
-
-                <div class="icono">⏱</div>
-
-                <div>
-
-                    <strong>Duración</strong>
-
-                    <span id="horasCurso"></span>
-
-                </div>
-
-            </div>
-
-            <div class="info-item">
-
-                <div class="icono">🎓</div>
-
-                <div>
-
-                    <strong>Certificación</strong>
-
-                    <span id="certificadoCurso"></span>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <h3>📘 Contenido del programa</h3>
-
-        <ul id="temarioCurso"></ul>
-
-        <a
-            id="botonWhatsapp"
-            class="btn-whatsapp"
-            target="_blank">
-
-             Quiero matricularme ahora
-
-        </a>
-
-    </div>
-
-</div>
 <body>
 
-  <!-- HEADER -->
 <header class="header">
-  <div class="header-container">
+    <div class="header-container">
+        <img src="img/logo-educapro.png" alt="EducaPro" class="logo">
 
-    <img src="img/logo-educapro.png" alt="EducaPro" class="logo">
-
-    <nav class="menu">
-      <a href="index.html" >Inicio</a>
-      <a href="matriculas.html">Matrículas</a>
-      <a href="cursos.html"class="activo">Cursos</a>
-      <a href="validar.html">Validar Certificado</a>
-      <a href="contacto.html">Contacto</a>
-    </nav>
-
-  </div>
-<!-- ==========================================
-CURSOS
-========================================== -->
+        <nav class="menu">
+            <a href="index.html">Inicio</a>
+            <a href="matriculas.html">Matrículas</a>
+            <a href="cursos.html" class="activo">Cursos</a>
+            <a href="validar.html">Validar Certificado</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+    </div>
+</header>
 
 <main>
-
 <section class="cursos">
 
     <div class="section-title">
-
         <span>CATÁLOGO EDUCAPRO</span>
-
         <h1>Nuestros Cursos</h1>
-
         <p>
             Descubre programas de formación y certificación diseñados para fortalecer
             tu perfil profesional y mejorar tus oportunidades laborales.
         </p>
-
     </div>
 
     <div class="contenedor-buscador">
-
         <input
             type="text"
             id="buscadorCursos"
             class="buscador"
             placeholder="🔍 Buscar un curso..."
+            autocomplete="off"
         >
-
     </div>
 
-    <div class="grid-cursos">
+    <div class="grid-cursos" id="gridCursos">
 
-        <!-- DESTACADOS -->
-
-        <div class="card-curso" onclick="abrirCurso('OFIMÁTICA PROFESIONAL')">
+        <div class="card-curso" data-curso="OFIMÁTICA PROFESIONAL">
             <h3>OFIMÁTICA PROFESIONAL</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('GESTIÓN PÚBLICA')">
+        <div class="card-curso" data-curso="GESTIÓN PÚBLICA">
             <h3>GESTIÓN PÚBLICA</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCursop('MICROSOFT EXCEL')">
+        <div class="card-curso" data-curso="MICROSOFT EXCEL">
             <h3>MICROSOFT EXCEL</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('POWER BI')">
+        <div class="card-curso" data-curso="POWER BI">
             <h3>POWER BI</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('CONTRATACIONES CON EL ESTADO')">
+        <div class="card-curso" data-curso="CONTRATACIONES CON EL ESTADO">
             <h3>CONTRATACIONES CON EL ESTADO</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('ASISTENTE ADMINISTRATIVO')">
+        <div class="card-curso" data-curso="ASISTENTE ADMINISTRATIVO">
             <h3>ASISTENTE ADMINISTRATIVO</h3>
         </div>
 
-        <!-- OFIMÁTICA -->
-
-        <div class="card-curso" onclick="abrirCurso('MICROSOFT WORD')">
+        <div class="card-curso" data-curso="MICROSOFT WORD">
             <h3>MICROSOFT WORD</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('MICROSOFT POWERPOINT')">
+        <div class="card-curso" data-curso="MICROSOFT POWERPOINT">
             <h3>MICROSOFT POWERPOINT</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('COMPUTACIÓN E INFORMÁTICA')">
+        <div class="card-curso" data-curso="COMPUTACIÓN E INFORMÁTICA">
             <h3>COMPUTACIÓN E INFORMÁTICA</h3>
         </div>
 
-        <!-- GESTIÓN PÚBLICA -->
-
-        <div class="card-curso" onclick="abrirCurso('SIGA')">
+        <div class="card-curso" data-curso="SIGA">
             <h3>SIGA</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('SIAF')">
+        <div class="card-curso" data-curso="SIAF">
             <h3>SIAF</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('SEACE')">
+        <div class="card-curso" data-curso="SEACE">
             <h3>SEACE</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('SIGA SIAF SEACE')">
+        <div class="card-curso" data-curso="SIGA SIAF SEACE">
             <h3>SIGA SIAF SEACE</h3>
         </div>
 
-        <!-- EDUCACIÓN -->
-
-        <div class="card-curso" onclick="abrirCurso('AUXILIAR DE EDUCACIÓN PRIMARIA')">
+        <div class="card-curso" data-curso="AUXILIAR DE EDUCACIÓN PRIMARIA">
             <h3>AUXILIAR DE EDUCACIÓN PRIMARIA</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('USO PEDAGÓGICO EN ENTORNOS VIRTUALES')">
+        <div class="card-curso" data-curso="USO PEDAGÓGICO EN ENTORNOS VIRTUALES">
             <h3>USO PEDAGÓGICO EN ENTORNOS VIRTUALES</h3>
         </div>
 
-        <!-- IDIOMAS -->
-
-        <div class="card-curso" onclick="abrirCurso('INGLÉS BÁSICO')">
+        <div class="card-curso" data-curso="INGLÉS BÁSICO">
             <h3>INGLÉS BÁSICO</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('INGLÉS INTERMEDIO')">
+        <div class="card-curso" data-curso="INGLÉS INTERMEDIO">
             <h3>INGLÉS INTERMEDIO</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('INGLÉS AVANZADO')">
+        <div class="card-curso" data-curso="INGLÉS AVANZADO">
             <h3>INGLÉS AVANZADO</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('QUECHUA')">
+        <div class="card-curso" data-curso="QUECHUA">
             <h3>QUECHUA</h3>
         </div>
 
-        <!-- OTROS -->
-
-        <div class="card-curso" onclick="abrirCurso('DERECHO TRIBUTARIO')">
+        <div class="card-curso" data-curso="DERECHO TRIBUTARIO">
             <h3>DERECHO TRIBUTARIO</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('NORMAS INTERNACIONALES DE INFORMACIÓN FINANCIERA')">
+        <div class="card-curso" data-curso="NORMAS INTERNACIONALES DE INFORMACIÓN FINANCIERA">
             <h3>NORMAS INTERNACIONALES DE INFORMACIÓN FINANCIERA</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('SAP INTEGRAL')">
+        <div class="card-curso" data-curso="SAP INTEGRAL">
             <h3>SAP INTEGRAL</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('GESTIÓN DE TI')">
+        <div class="card-curso" data-curso="GESTIÓN DE TI">
             <h3>GESTIÓN DE TI</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('INFRAESTRUCTURA, REDES Y SOPORTE')">
+        <div class="card-curso" data-curso="INFRAESTRUCTURA, REDES Y SOPORTE">
             <h3>INFRAESTRUCTURA, REDES Y SOPORTE</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('SEGURIDAD Y SALUD OCUPACIONAL')">
+        <div class="card-curso" data-curso="SEGURIDAD Y SALUD OCUPACIONAL">
             <h3>SEGURIDAD Y SALUD OCUPACIONAL</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('VIOLENCIA DE GÉNERO')">
+        <div class="card-curso" data-curso="VIOLENCIA DE GÉNERO">
             <h3>VIOLENCIA DE GÉNERO</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('DERECHOS HUMANOS')">
+        <div class="card-curso" data-curso="DERECHOS HUMANOS">
             <h3>DERECHOS HUMANOS</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('CURSO ESPECIALIZADO EN ESTÉTICA')">
+        <div class="card-curso" data-curso="CURSO ESPECIALIZADO EN ESTÉTICA">
             <h3>CURSO ESPECIALIZADO EN ESTÉTICA</h3>
         </div>
 
-        <div class="card-curso" onclick="abrirCurso('TÉCNICAS PROFESIONALES DE COCINA')">
+        <div class="card-curso" data-curso="TÉCNICAS PROFESIONALES DE COCINA">
             <h3>TÉCNICAS PROFESIONALES DE COCINA</h3>
         </div>
 
+        <p id="sinResultados" hidden>
+            No encontramos cursos con ese nombre.
+        </p>
+
     </div>
-
 </section>
-
 </main>
 
-<script>
+<!-- VENTANA INFORMATIVA DEL CURSO -->
+<div id="modalCurso" class="modal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="tituloCurso">
 
+        <button type="button" class="cerrar-modal" id="cerrarModal" aria-label="Cerrar ventana">
+            ✕
+        </button>
+
+        <span class="modal-badge" id="insigniaCurso">
+            ⭐ Programa de Especialización
+        </span>
+
+        <h2 id="tituloCurso"></h2>
+        <p id="descripcionCurso"></p>
+
+        <div id="bloquePrecio" class="precio-curso" hidden>
+            <label for="modalidadSeleccionada" class="texto-precio">
+                Selecciona tu modalidad
+            </label>
+
+            <select id="modalidadSeleccionada">
+                <option value="vivo">Clases en vivo · S/ 79</option>
+                <option value="grabadas">Clases grabadas + certificación · S/ 39</option>
+                <option value="certificacion">Solo certificación · S/ 29</option>
+            </select>
+
+            <h2 id="precioActual">S/ 39</h2>
+            <small id="detallePrecio"></small>
+        </div>
+
+        <div class="modal-info">
+            <div class="info-item">
+                <div class="icono">📚</div>
+                <div>
+                    <strong>Modalidad</strong>
+                    <span id="modalidadCurso"></span>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="icono">⏱</div>
+                <div>
+                    <strong>Duración</strong>
+                    <span id="horasCurso"></span>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="icono">🎓</div>
+                <div>
+                    <strong>Certificación</strong>
+                    <span id="certificadoCurso"></span>
+                </div>
+            </div>
+        </div>
+
+        <div id="seccionTemario">
+            <h3>📘 Contenido del programa</h3>
+            <ul id="temarioCurso"></ul>
+        </div>
+
+        <a id="botonWhatsapp" class="btn-whatsapp" target="_blank" rel="noopener noreferrer">
+            Quiero matricularme ahora
+        </a>
+
+    </div>
+</div>
+
+<script>
+"use strict";
+
+// Datos confirmados de Ofimática Profesional.
+// Los demás cursos se habilitarán cuando incorporemos sus datos reales.
+const cursosInfo = {
+    "OFIMÁTICA PROFESIONAL": {
+        descripcion: "Aprende Microsoft Word, Excel y PowerPoint para potenciar tu perfil profesional.",
+        modalidad: "Virtual",
+        horas: "280 horas académicas",
+        certificado: "Digital y verificable",
+        temario: [
+            "El programa de Ofimática Profesional está diseñado para fortalecer tus competencias digitales mediante el aprendizaje práctico de Microsoft Word, Excel y PowerPoint. Durante el desarrollo del curso elaborarás documentos profesionales, administrarás hojas de cálculo con funciones y gráficos, crearás presentaciones dinámicas y adquirirás habilidades para desempeñarte con mayor eficiencia en instituciones públicas y privadas."
+        ],
+        modalidades: {
+            vivo: {
+                nombre: "Clases en vivo",
+                precio: 79,
+                detalle: "Incluye clases en vivo durante un mes y certificación al finalizar el curso."
+            },
+            grabadas: {
+                nombre: "Clases grabadas + certificación",
+                precio: 39,
+                detalle: "Pago único por clases grabadas y certificación. Acceso según las condiciones del curso."
+            },
+            certificacion: {
+                nombre: "Solo certificación",
+                precio: 29,
+                detalle: "Incluye únicamente la certificación, sin clases."
+            }
+        }
+    }
+};
+
+const numeroWhatsApp = "51919133859";
+
+const modal = document.getElementById("modalCurso");
+const tituloCurso = document.getElementById("tituloCurso");
+const descripcionCurso = document.getElementById("descripcionCurso");
+const modalidadCurso = document.getElementById("modalidadCurso");
+const horasCurso = document.getElementById("horasCurso");
+const certificadoCurso = document.getElementById("certificadoCurso");
+const temarioCurso = document.getElementById("temarioCurso");
+const botonWhatsapp = document.getElementById("botonWhatsapp");
+const bloquePrecio = document.getElementById("bloquePrecio");
+const selectorModalidad = document.getElementById("modalidadSeleccionada");
+const precioActual = document.getElementById("precioActual");
+const detallePrecio = document.getElementById("detallePrecio");
+const seccionTemario = document.getElementById("seccionTemario");
 const buscador = document.getElementById("buscadorCursos");
+const tarjetas = document.querySelectorAll(".card-curso");
+const sinResultados = document.getElementById("sinResultados");
 
-const cursos = document.querySelectorAll(".card-curso");
+let cursoActual = "";
 
-buscador.addEventListener("keyup", function(){
+function actualizarWhatsApp() {
+    const curso = cursosInfo[cursoActual];
+    let mensaje = "Hola, quiero información del curso: " + cursoActual + ".";
 
-    const texto = this.value.toLowerCase();
+    if (curso && curso.modalidades) {
+        const modalidad = curso.modalidades[selectorModalidad.value];
 
-    cursos.forEach(curso=>{
+        if (modalidad) {
+            mensaje += "\nModalidad: " + modalidad.nombre;
+            mensaje += "\nPrecio: S/ " + modalidad.precio;
+        }
+    }
 
-        const nombre = curso.textContent.toLowerCase();
+    mensaje += "\nVengo desde la página web de EducaPro.";
 
-        curso.style.display = nombre.includes(texto) ? "" : "none";
-
-    });
-
-});
-
-</script>
-
-<script>
-
-function enviarWhatsApp(curso){
-
-    const numero = "51919133859";
-
-    const mensaje = "Hola, quiero información del curso: " + curso + ". Vengo desde la página web de EducaPro.";
-
-    const url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensaje);
-
-    window.open(url,"_blank");
-
+    botonWhatsapp.href =
+        "https://wa.me/" + numeroWhatsApp +
+        "?text=" + encodeURIComponent(mensaje);
 }
 
+function actualizarModalidad() {
+    const curso = cursosInfo[cursoActual];
+    if (!curso || !curso.modalidades) return;
+
+    const modalidad = curso.modalidades[selectorModalidad.value];
+    if (!modalidad) return;
+
+    precioActual.textContent = "S/ " + modalidad.precio;
+    detallePrecio.textContent = modalidad.detalle;
+    modalidadCurso.textContent = modalidad.nombre;
+
+    actualizarWhatsApp();
+}
+
+function abrirCurso(nombre) {
+    cursoActual = nombre;
+
+    const curso = cursosInfo[nombre];
+
+    tituloCurso.textContent = nombre;
+    temarioCurso.replaceChildren();
+
+    if (curso) {
+        descripcionCurso.textContent = curso.descripcion;
+        horasCurso.textContent = curso.horas;
+        certificadoCurso.textContent = curso.certificado;
+
+        curso.temario.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            temarioCurso.appendChild(li);
+        });
+
+        seccionTemario.hidden = false;
+
+        if (curso.modalidades) {
+            bloquePrecio.hidden = false;
+
+            selectorModalidad.replaceChildren();
+
+            Object.entries(curso.modalidades).forEach(([clave, modalidad]) => {
+                const opcion = document.createElement("option");
+                opcion.value = clave;
+                opcion.textContent =
+                    modalidad.nombre + " · S/ " + modalidad.precio;
+                selectorModalidad.appendChild(opcion);
+            });
+
+            selectorModalidad.value = "grabadas";
+            actualizarModalidad();
+        } else {
+            bloquePrecio.hidden = true;
+            modalidadCurso.textContent = curso.modalidad;
+            actualizarWhatsApp();
+        }
+    } else {
+        descripcionCurso.textContent =
+            "Estamos preparando la información de este curso. Escríbenos por WhatsApp para consultar su temario, duración, modalidades y precios disponibles.";
+
+        modalidadCurso.textContent = "Consultar disponibilidad";
+        horasCurso.textContent = "Por confirmar";
+        certificadoCurso.textContent = "Consultar condiciones";
+        seccionTemario.hidden = true;
+        bloquePrecio.hidden = true;
+
+        actualizarWhatsApp();
+    }
+
+    modal.style.display = "block";
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+}
+
+function cerrarModal() {
+    modal.style.display = "none";
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+}
+
+tarjetas.forEach(tarjeta => {
+    tarjeta.setAttribute("role", "button");
+    tarjeta.setAttribute("tabindex", "0");
+
+    tarjeta.addEventListener("click", () => {
+        abrirCurso(tarjeta.dataset.curso);
+    });
+
+    tarjeta.addEventListener("keydown", evento => {
+        if (evento.key === "Enter" || evento.key === " ") {
+            evento.preventDefault();
+            abrirCurso(tarjeta.dataset.curso);
+        }
+    });
+});
+
+document.getElementById("cerrarModal").addEventListener("click", cerrarModal);
+
+modal.addEventListener("click", evento => {
+    if (evento.target === modal) cerrarModal();
+});
+
+document.addEventListener("keydown", evento => {
+    if (evento.key === "Escape" && modal.style.display === "block") {
+        cerrarModal();
+    }
+});
+
+selectorModalidad.addEventListener("change", actualizarModalidad);
+
+buscador.addEventListener("input", () => {
+    const texto = buscador.value
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+
+    let visibles = 0;
+
+    tarjetas.forEach(tarjeta => {
+        const nombre = tarjeta.textContent
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase();
+
+        const coincide = nombre.includes(texto);
+        tarjeta.style.display = coincide ? "" : "none";
+
+        if (coincide) visibles++;
+    });
+
+    sinResultados.hidden = visibles !== 0;
+});
 </script>
 
 </body>
-
 </html>
-<script>
-
-const cursosInfo={
-
-"OFIMÁTICA PROFESIONAL":{
-
-descripcion:"Aprende Microsoft Word, Excel y PowerPoint para potenciar tu perfil profesional.",
-
-modalidad:"Virtual",
-
-horas:"280 Horas Académicas",
-
-certificado:"Digital y verificable",
-
-temario:[
-
-"El programa de Ofimática Profesional está diseñado para fortalecer tus competencias digitales mediante el aprendizaje práctico de Microsoft Word, Excel y PowerPoint. Durante el desarrollo del curso elaborarás documentos profesionales, administrarás hojas de cálculo con funciones y gráficos, crearás presentaciones dinámicas y adquirirás habilidades que te permitirán desempeñarte con mayor eficiencia en instituciones públicas y privadas.",
-
-]
-
-}
-
-};
-
-function abrirCurso(nombre){
-
-const curso=cursosInfo[nombre];
-
-if(!curso) return;
-
-document.getElementById("tituloCurso").innerText=nombre;
-
-document.getElementById("descripcionCurso").innerText=curso.descripcion;
-
-document.getElementById("modalidadCurso").innerText=curso.modalidad;
-
-document.getElementById("horasCurso").innerText=curso.horas;
-
-document.getElementById("certificadoCurso").innerText=curso.certificado;
-
-const lista=document.getElementById("temarioCurso");
-
-lista.innerHTML="";
-
-curso.temario.forEach(item=>{
-
-lista.innerHTML+=`<li>${item}</li>`;
-
-});
-
-document.getElementById("botonWhatsapp").href=
-
-"https://wa.me/51919133859?text="+
-
-encodeURIComponent("Hola, quiero información del curso: "+nombre);
-
-document.getElementById("modalCurso").style.display="block";
-
-}
-
-function cerrarModal(){
-
-document.getElementById("modalCurso").style.display="none";
-
-}
-
-window.onclick=function(e){
-
-const modal=document.getElementById("modalCurso");
-
-if(e.target==modal){
-
-modal.style.display="none";
-
-}
-
-}
-
-</script>
-<script>
-
-const cursosInfo={
-
-};
-
-/*============================*/
-
-function abrirCurso(nombre){
-
-const curso=cursosInfo[nombre];
-
-if(!curso)return;
-
-document.getElementById("tituloCurso").innerText=nombre;
-
-document.getElementById("descripcionCurso").innerText=curso.descripcion;
-
-document.getElementById("modalidadCurso").innerText=curso.modalidad;
-
-document.getElementById("horasCurso").innerText=curso.horas;
-
-document.getElementById("certificadoCurso").innerText=curso.certificado;
-
-const lista=document.getElementById("temarioCurso");
-
-lista.innerHTML="";
-
-curso.temario.forEach(item=>{
-
-lista.innerHTML+=`<li>${item}</li>`;
-
-});
-
-document.getElementById("botonWhatsapp").href=
-
-"https://wa.me/51919133859?text="+
-
-encodeURIComponent(
-
-"Hola, deseo información del curso: "+nombre
-
-);
-
-document.getElementById("modalCurso").style.display="block";
-
-}
-
-/*============================*/
-
-function cerrarModal(){
-
-document.getElementById("modalCurso").style.display="none";
-
-}
-
-/*============================*/
-
-window.onclick=function(e){
-
-const modal=document.getElementById("modalCurso");
-
-if(e.target===modal){
-
-modal.style.display="none";
-
-}
-
-}
-
-</script>

@@ -420,6 +420,35 @@
     }
 
 
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form-grid label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .filtros {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .filtros > * {
+      min-width: 0;
+    }
+
+    .menu-item:disabled {
+      opacity: 0.45;
+      cursor: default;
+      background: transparent;
+    }
+
     /* =========================
        LOADING
     ========================= */
@@ -473,6 +502,12 @@
 
 
     @media (max-width: 750px) {
+
+      .form-grid,
+      .filtros {
+        grid-template-columns: 1fr;
+      }
+
 
       .sidebar {
         width: 70px;
@@ -610,7 +645,10 @@
 
 
         <button
+          type="button"
           class="menu-item"
+          disabled
+          title="Próximamente"
         >
 
           <span class="menu-icon">💰</span>
@@ -633,7 +671,10 @@
 
 
         <button
+          type="button"
           class="menu-item"
+          disabled
+          title="Próximamente"
         >
 
           <span class="menu-icon">📤</span>
@@ -644,7 +685,10 @@
 
 
         <button
+          type="button"
           class="menu-item"
+          disabled
+          title="Próximamente"
         >
 
           <span class="menu-icon">👥</span>
@@ -655,7 +699,10 @@
 
 
         <button
+          type="button"
           class="menu-item"
+          disabled
+          title="Próximamente"
         >
 
           <span class="menu-icon">💵</span>
@@ -674,7 +721,10 @@
 
 
         <button
+          type="button"
           class="menu-item"
+          disabled
+          title="Próximamente"
         >
 
           <span class="menu-icon">📊</span>
@@ -685,7 +735,10 @@
 
 
         <button
+          type="button"
           class="menu-item"
+          disabled
+          title="Próximamente"
         >
 
           <span class="menu-icon">📋</span>
@@ -696,7 +749,10 @@
 
 
         <button
+          type="button"
           class="menu-item"
+          disabled
+          title="Próximamente"
         >
 
           <span class="menu-icon">📑</span>
@@ -707,7 +763,10 @@
 
 
         <button
+          type="button"
           class="menu-item"
+          disabled
+          title="Próximamente"
         >
 
           <span class="menu-icon">🧾</span>
@@ -771,7 +830,7 @@
       <!-- DASHBOARD -->
 
       <section class="content">
-       <div id="dashboardView"></div> 
+       <div id="dashboardView">
 
         <div class="welcome">
 
@@ -1102,6 +1161,9 @@
 
 
         </div>
+</div>
+<!-- FIN DASHBOARD -->
+
 <!-- =========================
      VISTA INGRESOS
 ========================== -->
@@ -1263,11 +1325,11 @@
   <p style="font-size:13px;color:#64748b;margin-bottom:20px;">Registra el pago recibido del alumno.</p>
 
   <form id="formNuevoIngreso">
-    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;">
+    <div class="form-grid">
 
       <div>
         <label for="dniIngreso">DNI del alumno</label>
-        <input id="dniIngreso" name="dni" type="text" maxlength="8" inputmode="numeric" placeholder="Ingresa el DNI" required style="width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;">
+        <input id="dniIngreso" name="dni" type="text" maxlength="8" pattern="[0-9]{8}" title="El DNI debe tener 8 dígitos" inputmode="numeric" placeholder="Ingresa el DNI" required style="width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;">
       </div>
 
       <div>
@@ -1330,15 +1392,7 @@
 </div>
 <!-- FIN FORMULARIO NUEVO INGRESO -->
 
-    <div
-      style="
-        display:grid;
-        grid-template-columns:
-          1.5fr 1fr 1fr 1fr 1fr;
-        gap:12px;
-        margin-bottom:20px;
-      "
-    >
+    <div class="filtros">
 
       <input
         type="text"
@@ -1561,108 +1615,87 @@
     }
 
 
-    document
-      .getElementById("logoutButton")
-      .addEventListener("click", function() {
+    const porId = (id) => document.getElementById(id);
 
-        window.location.href =
-          "/admin/";
+    porId("logoutButton").addEventListener("click", function() {
+      window.location.href = "/admin/";
+    });
 
-      });
 
-document
-  .getElementById("menuIngresos")
-  .addEventListener("click", function() {
+    // NAVEGACIÓN ENTRE VISTAS
 
-    document
-      .getElementById("dashboardView")
-      .style.display = "none";
+    const vistas = {
+      menuInicio: "dashboardView",
+      menuIngresos: "ingresosView"
+    };
 
-    document
-      .getElementById("ingresosView")
-      .style.display = "block";
+    function mostrarVista(menuId) {
+      for (const [boton, vista] of Object.entries(vistas)) {
+        const activa = boton === menuId;
+        porId(vista).style.display = activa ? "block" : "none";
+        porId(boton).classList.toggle("active", activa);
+      }
+    }
 
-    document
-      .getElementById("menuIngresos")
-      .classList.add("active");
+    Object.keys(vistas).forEach(function(menuId) {
+      porId(menuId).addEventListener("click", () => mostrarVista(menuId));
+    });
 
-  });
+
+    // FORMULARIO NUEVO INGRESO
+
+    // Fecha local (toISOString usaría UTC y en Perú adelanta el día por la noche)
+    function fechaDeHoy() {
+      const d = new Date();
+      const mes = String(d.getMonth() + 1).padStart(2, "0");
+      const dia = String(d.getDate()).padStart(2, "0");
+      return d.getFullYear() + "-" + mes + "-" + dia;
+    }
+
+    function prepararFecha() {
+      const campo = porId("fechaIngreso");
+      campo.max = fechaDeHoy();
+      campo.value = fechaDeHoy();
+    }
+
+    function mostrarMensaje(texto, color) {
+      const mensaje = porId("mensajeFormularioIngreso");
+      mensaje.textContent = texto;
+      mensaje.style.color = color || "#64748b";
+    }
+
+    porId("nuevoIngresoButton").addEventListener("click", function() {
+      porId("formularioIngreso").style.display = "block";
+      this.style.display = "none";
+      mostrarMensaje("");
+      prepararFecha();
+      porId("dniIngreso").focus();
+    });
+
+    porId("cancelarIngresoButton").addEventListener("click", function() {
+      porId("formularioIngreso").style.display = "none";
+      porId("nuevoIngresoButton").style.display = "inline-block";
+      porId("formNuevoIngreso").reset();
+    });
+
+    porId("dniIngreso").addEventListener("input", function() {
+      this.value = this.value.replace(/\D/g, "");
+    });
+
     verificarSesion();
-document
-  .getElementById("menuInicio")
-  .addEventListener("click", function() {
-
-    document
-      .getElementById("ingresosView")
-      .style.display = "none";
-
-    document
-      .getElementById("dashboardView")
-      .style.display = "block";
-
-    document
-      .getElementById("menuInicio")
-      .classList.add("active");
-
-    document
-      .getElementById("menuIngresos")
-      .classList.remove("active");
-
-  });
-  // ABRIR FORMULARIO NUEVO INGRESO
-
-document
-  .getElementById("nuevoIngresoButton")
-  .addEventListener("click", function() {
-
-    document
-      .getElementById("formularioIngreso")
-      .style.display = "block";
-
-    document
-      .getElementById("nuevoIngresoButton")
-      .style.display = "none";
-
-    document
-      .getElementById("mensajeFormularioIngreso")
-      .textContent = "";
-
-  });
 
 
-// CERRAR FORMULARIO NUEVO INGRESO
+ // REGISTRAR INGRESO MEDIANTE CLOUDFLARE
 
-document
-  .getElementById("cancelarIngresoButton")
-  .addEventListener("click", function() {
-
-    document
-      .getElementById("formularioIngreso")
-      .style.display = "none";
-
-    document
-      .getElementById("nuevoIngresoButton")
-      .style.display = "inline-block";
-
-    document
-      .getElementById("formNuevoIngreso")
-      .reset();
-
-  });
-
-
-
-  
-// REGISTRAR INGRESO MEDIANTE CLOUDFLARE
 document
   .getElementById("formNuevoIngreso")
   .addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const formulario = event.currentTarget;
-    const boton = formulario.querySelector('button[type="submit"]');
-    const mensaje = document.getElementById("mensajeFormularioIngreso");
-
+    const botonEnviar = formulario.querySelector(
+      'button[type="submit"]'
+    );
     const datos = {
       dni: document.getElementById("dniIngreso").value.trim(),
       fecha: document.getElementById("fechaIngreso").value,
@@ -1673,37 +1706,66 @@ document
       colaborador: document.getElementById("colaboradorIngreso").value.trim()
     };
 
-    boton.disabled = true;
-    boton.textContent = "Registrando...";
-    mensaje.textContent = "Enviando solicitud...";
+    botonEnviar.disabled = true;
+    botonEnviar.textContent = "Registrando...";
+    mostrarMensaje("Enviando solicitud...");
 
     try {
       const respuesta = await fetch("/api/finanzas", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json"
+        },
         credentials: "same-origin",
-        body: JSON.stringify({ accion: "registrarPago", datos })
+        body: JSON.stringify({
+          accion: "registrarPago",
+          datos
+        })
       });
 
-      const resultado = await respuesta.json();
+      // Si el servidor responde algo que no es JSON, resultado queda en null
+      const resultado = await respuesta.json().catch(() => null);
 
-      if (!respuesta.ok || !resultado.ok) {
-        throw new Error(resultado.mensaje || "No se pudo registrar el ingreso.");
+      if (respuesta.status === 401) {
+        window.location.href = "/admin/";
+        return;
       }
 
-      mensaje.textContent =
-        "Ingreso registrado: " + resultado.alumno + " | " + resultado.curso;
+      if (resultado && (!respuesta.ok || !resultado.ok)) {
+        mostrarMensaje(
+          resultado.mensaje || "No se pudo registrar el ingreso.",
+          "#c24141"
+        );
+        return;
+      }
+
+      if (!resultado) {
+        throw new Error("Respuesta no válida del servidor");
+      }
+
+      mostrarMensaje(
+        "Ingreso registrado correctamente: " +
+          resultado.alumno + " | " + resultado.curso,
+        "#16805c"
+      );
+
       formulario.reset();
+      prepararFecha();
+
     } catch (error) {
-      mensaje.textContent = error.message || "Error al registrar el ingreso.";
+      console.error(error);
+      mostrarMensaje(
+        "No se pudo confirmar el registro. Antes de reintentar, " +
+          "verifica que el pago no se haya guardado.",
+        "#c24141"
+      );
     } finally {
-      boton.disabled = false;
-      boton.textContent = "Registrar ingreso";
+      botonEnviar.disabled = false;
+      botonEnviar.textContent = "Registrar ingreso";
     }
   });
 
-</script>
-
+  </script>
 
 </body>
 

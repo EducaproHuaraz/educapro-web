@@ -777,3 +777,10 @@ CELULAR
     .numero{ margin:0 auto 16px; }
     .pasos-grid{ grid-template-columns:1fr; }
 }
+
+/* ===== MUESTRA DE CERTIFICADO ===== */
+.muestra{text-align:center;padding:60px 16px;background:#F5F7FB;}
+.muestra img{width:100%;max-width:760px;height:auto;margin:30px auto 34px;border-radius:14px;box-shadow:0 25px 60px rgba(11,44,95,.22);transform:rotate(-1.5deg);transition:transform .4s ease;}
+.muestra img:hover{transform:rotate(0) scale(1.02);}
+.muestra .btn-primary{display:inline-block;}
+.footer{padding-bottom:90px;}

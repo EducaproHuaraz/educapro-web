@@ -976,204 +976,23 @@
           <!-- MOVIMIENTOS -->
 
           <div class="section">
-
             <div class="section-header">
-
-              <h3>
-                Últimos movimientos
-              </h3>
-
-              <span>
-                Próximamente
-              </span>
-
+              <h3>Últimos movimientos</h3>
+              <span>Ingresos y gastos recientes</span>
             </div>
-
-
-            <div class="movement">
-
-              <div class="movement-info">
-
-                <div class="movement-icon">
-                  📥
-                </div>
-
-                <div>
-
-                  <div class="movement-name">
-                    Registro de ingresos
-                  </div>
-
-                  <div class="movement-date">
-                    Los movimientos aparecerán aquí
-                  </div>
-
-                </div>
-
-              </div>
-
-              <div class="movement-amount income">
-                S/ 0.00
-              </div>
-
-            </div>
-
-
-            <div class="movement">
-
-              <div class="movement-info">
-
-                <div class="movement-icon">
-                  📤
-                </div>
-
-                <div>
-
-                  <div class="movement-name">
-                    Registro de egresos
-                  </div>
-
-                  <div class="movement-date">
-                    Los movimientos aparecerán aquí
-                  </div>
-
-                </div>
-
-              </div>
-
-              <div class="movement-amount expense">
-                S/ 0.00
-              </div>
-
-            </div>
-
-
+            <div id="ultimosMovimientos"></div>
           </div>
 
 
           <!-- RESUMEN -->
 
           <div class="section">
-
             <div class="section-header">
-
-              <h3>
-                Distribución
-              </h3>
-
-              <span>
-                Este mes
-              </span>
-
+              <h3>Gastos por categoría</h3>
+              <span id="mesDistribucion"></span>
             </div>
-
-
-            <div class="summary-row">
-
-              <div class="summary-top">
-
-                <span>
-                  Ingresos
-                </span>
-
-                <span>
-                  0%
-                </span>
-
-              </div>
-
-              <div class="progress">
-
-                <div
-                  class="progress-bar"
-                  style="width:0%;"
-                ></div>
-
-              </div>
-
-            </div>
-
-
-            <div class="summary-row">
-
-              <div class="summary-top">
-
-                <span>
-                  Egresos
-                </span>
-
-                <span>
-                  0%
-                </span>
-
-              </div>
-
-              <div class="progress">
-
-                <div
-                  class="progress-bar"
-                  style="width:0%;"
-                ></div>
-
-              </div>
-
-            </div>
-
-
-            <div class="summary-row">
-
-              <div class="summary-top">
-
-                <span>
-                  Comisiones
-                </span>
-
-                <span>
-                  0%
-                </span>
-
-              </div>
-
-              <div class="progress">
-
-                <div
-                  class="progress-bar"
-                  style="width:0%;"
-                ></div>
-
-              </div>
-
-            </div>
-
-
-            <div class="summary-row">
-
-              <div class="summary-top">
-
-                <span>
-                  SUNAT
-                </span>
-
-                <span>
-                  0%
-                </span>
-
-              </div>
-
-              <div class="progress">
-
-                <div
-                  class="progress-bar"
-                  style="width:0%;"
-                ></div>
-
-              </div>
-
-            </div>
-
-
+            <div id="distribucion"></div>
           </div>
-
 
         </div>
 </div>
@@ -1717,6 +1536,7 @@
           .style.display = "flex";
 
         cargarResumen();
+        cargarActividad();
 
       } catch (error) {
 
@@ -1781,7 +1601,10 @@
     Object.keys(vistas).forEach(function(menuId) {
       porId(menuId).addEventListener("click", function() {
         mostrarVista(menuId);
-        if (menuId === "menuInicio") cargarResumen();
+        if (menuId === "menuInicio") {
+          cargarResumen();
+          cargarActividad();
+        }
         if (menuId === "menuIngresos") cargarMes();
         if (menuId === "menuEgresos") cargarEgresos();
       });
@@ -1997,6 +1820,108 @@
       }
     }
 
+
+    // ACTIVIDAD DE INICIO (mes actual y anterior)
+
+    async function consultar(accion, mes) {
+      const respuesta = await fetch("/api/finanzas", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ accion, datos: { mes } })
+      });
+      const resultado = await respuesta.json();
+      if (!resultado.ok) throw new Error(resultado.mensaje);
+      return resultado;
+    }
+
+    function crear(etiqueta, clase, texto) {
+      const elemento = document.createElement(etiqueta);
+      if (clase) elemento.className = clase;
+      if (texto !== undefined) elemento.textContent = texto;
+      return elemento;
+    }
+
+    async function cargarActividad() {
+      const lista = porId("ultimosMovimientos");
+      const barras = porId("distribucion");
+      lista.textContent = "Cargando...";
+      barras.textContent = "Cargando...";
+      porId("mesDistribucion").textContent = "";
+
+      const hoy = new Date();
+      const meses = [0, 1].map((atras) => {
+        const d = new Date(hoy.getFullYear(), hoy.getMonth() - atras, 1);
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+      });
+
+      try {
+        const [ing, egr] = await Promise.all([
+          Promise.all(meses.map((m) => consultar("ingresosMes", m))),
+          Promise.all(meses.map((m) => consultar("egresosMes", m)))
+        ]);
+
+        // Últimos movimientos
+        const movimientos = [
+          ...ing.flatMap((r) => r.pagos.map((p) => ({ ...p, ingreso: true, titulo: p.alumno }))),
+          ...egr.flatMap((r) => r.gastos.map((g) => ({ ...g, ingreso: false, titulo: g.descripcion })))
+        ].sort((a, b) => b.orden - a.orden).slice(0, 6);
+
+        lista.textContent = movimientos.length ? "" : "No hay movimientos recientes.";
+
+        for (const m of movimientos) {
+          const fila = crear("div", "movement");
+          const info = crear("div", "movement-info");
+          const textos = crear("div");
+          textos.append(
+            crear("div", "movement-name", m.titulo || "(sin nombre)"),
+            crear("div", "movement-date", m.fecha + " · " + (m.ingreso ? m.curso : m.categoria))
+          );
+          info.append(crear("div", "movement-icon", m.ingreso ? "📥" : "📤"), textos);
+          fila.append(info, crear(
+            "div",
+            "movement-amount " + (m.ingreso ? "income" : "expense"),
+            (m.ingreso ? "+ " : "− ") + formatoSoles(m.monto || 0)
+          ));
+          lista.append(fila);
+        }
+
+        // Distribución: el mes más reciente que tenga gastos
+        const indice = egr.findIndex((r) => r.gastos.length);
+        barras.textContent = indice < 0 ? "No hay gastos recientes." : "";
+        if (indice < 0) return;
+
+        porId("mesDistribucion").textContent = new Date(meses[indice] + "-15T12:00:00")
+          .toLocaleDateString("es-PE", { month: "long", year: "numeric" });
+
+        const sumas = {};
+        let total = 0;
+        for (const g of egr[indice].gastos) {
+          const categoria = sinTildes(g.categoria) || "SIN CATEGORÍA";
+          sumas[categoria] = (sumas[categoria] || 0) + (g.monto || 0);
+          total += g.monto || 0;
+        }
+
+        Object.entries(sumas).sort((a, b) => b[1] - a[1]).forEach(([nombre, monto]) => {
+          const porcentaje = total ? (monto / total) * 100 : 0;
+          const fila = crear("div", "summary-row");
+          const arriba = crear("div", "summary-top");
+          arriba.append(
+            crear("span", "", nombre),
+            crear("span", "", formatoSoles(monto) + " · " + porcentaje.toFixed(1) + "%")
+          );
+          const fondo = crear("div", "progress");
+          const barra = crear("div", "progress-bar");
+          barra.style.width = porcentaje + "%";
+          fondo.append(barra);
+          fila.append(arriba, fondo);
+          barras.append(fila);
+        });
+      } catch (error) {
+        lista.textContent = "No se pudieron cargar los movimientos.";
+        barras.textContent = "No se pudo cargar la distribución.";
+      }
+    }
 
     // EGRESOS POR MES
 

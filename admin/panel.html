@@ -1730,8 +1730,34 @@
 
     const porId = (id) => document.getElementById(id);
 
-    porId("logoutButton").addEventListener("click", function() {
-      window.location.href = "/admin/";
+    porId("logoutButton").addEventListener("click", async function() {
+      try {
+        const cierre = await fetch("/api/logout", {
+          method: "POST",
+          credentials: "same-origin"
+        });
+
+        // Se comprueba que la sesión haya quedado realmente cerrada
+        const sesion = await fetch("/api/session", {
+          credentials: "include",
+          cache: "no-store"
+        });
+        const estado = await sesion.json();
+
+        if (!cierre.ok || estado.success) {
+          alert("La sesión no se pudo cerrar.");
+          return;
+        }
+
+        window.location.replace("/admin/");
+      } catch (error) {
+        alert("No se pudo confirmar el cierre de sesión.");
+      }
+    });
+
+    // Al volver con el botón "Atrás" se revisa la sesión otra vez
+    window.addEventListener("pageshow", function(event) {
+      if (event.persisted) window.location.reload();
     });
 
 

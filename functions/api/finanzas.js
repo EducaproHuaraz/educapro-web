@@ -105,7 +105,9 @@ export async function onRequest(context) {
     (accion === "ingresosMes" || accion === "egresosMes") &&
     /^[0-9]{4}-[0-9]{2}$/.test(solicitud.datos?.mes || "");
 
-  if (!esResumen && !esPago && !esBusqueda && !esMes) {
+  const esBalance = accion === "balanceMensual";
+
+  if (!esResumen && !esPago && !esBusqueda && !esMes && !esBalance) {
     return json({ ok: false, mensaje: "Datos de solicitud inválidos." }, 400);
   }
 
@@ -129,7 +131,7 @@ export async function onRequest(context) {
       body: JSON.stringify({
         secreto,
         accion,
-        datos: esResumen ? {} : solicitud.datos
+        datos: esResumen || esBalance ? {} : solicitud.datos
       })
     });
 

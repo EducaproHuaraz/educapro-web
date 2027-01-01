@@ -733,12 +733,7 @@
         </div>
 
 
-        <button
-          type="button"
-          class="menu-item"
-          disabled
-          title="Próximamente"
-        >
+        <button type="button" class="menu-item" id="menuBalance">
 
           <span class="menu-icon">📊</span>
 
@@ -1460,6 +1455,23 @@
 
 </div>
 
+<!-- VISTA BALANCE -->
+<div id="balanceView" style="display:none;">
+  <div class="welcome">
+    <h2>Balance</h2>
+    <p>Ingresos, egresos y resultado de los últimos 12 meses.</p>
+  </div>
+  <div class="section">
+    <p id="estadoBalance" role="status" style="font-size:13px;margin-bottom:10px;color:#64748b;"></p>
+    <div class="tabla-alumno">
+      <table>
+        <thead><tr><th>MES</th><th>INGRESOS</th><th>EGRESOS</th><th>RESULTADO</th><th style="width:35%;">COMPARACIÓN</th></tr></thead>
+        <tbody id="tablaBalance"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
 <!-- VISTA ALUMNOS -->
 <div id="alumnosView" style="display:none;">
 
@@ -1587,6 +1599,7 @@
       menuInicio: "dashboardView",
       menuIngresos: "ingresosView",
       menuEgresos: "egresosView",
+      menuBalance: "balanceView",
       menuAlumnos: "alumnosView"
     };
 
@@ -1607,6 +1620,7 @@
         }
         if (menuId === "menuIngresos") cargarMes();
         if (menuId === "menuEgresos") cargarEgresos();
+        if (menuId === "menuBalance") cargarBalance();
       });
     });
 
@@ -1920,6 +1934,53 @@
       } catch (error) {
         lista.textContent = "No se pudieron cargar los movimientos.";
         barras.textContent = "No se pudo cargar la distribución.";
+      }
+    }
+
+    // BALANCE MENSUAL
+
+    async function cargarBalance() {
+      const estado = porId("estadoBalance");
+      const cuerpo = porId("tablaBalance");
+      estado.textContent = "Cargando...";
+      cuerpo.textContent = "";
+
+      try {
+        const { meses } = await consultar("balanceMensual");
+        const maximo = Math.max(1, ...meses.flatMap((m) => [m.ingresos, m.egresos]));
+        const conDatos = meses.filter((m) => m.ingresos || m.egresos);
+
+        for (const m of conDatos) {
+          const resultado = m.ingresos - m.egresos;
+          const nombre = new Date(m.mes + "-15T12:00:00")
+            .toLocaleDateString("es-PE", { month: "long", year: "numeric" });
+          const fila = cuerpo.insertRow();
+
+          [nombre, formatoSoles(m.ingresos), formatoSoles(m.egresos), formatoSoles(resultado)]
+            .forEach((valor) => fila.insertCell().textContent = valor);
+          fila.cells[3].className = resultado < 0 ? "expense" : "income";
+
+          const celda = fila.insertCell();
+          [[m.ingresos, "#16805c"], [m.egresos, "#c24141"]].forEach(([monto, color]) => {
+            const barra = crear("div");
+            barra.style.cssText = "height:7px;border-radius:4px;margin:3px 0;";
+            barra.style.width = (monto / maximo) * 100 + "%";
+            barra.style.background = color;
+            celda.append(barra);
+          });
+        }
+
+        const mejor = conDatos.reduce((a, m) =>
+          !a || m.ingresos - m.egresos > a.ingresos - a.egresos ? m : a, null);
+
+        estado.textContent = mejor
+          ? "Verde: ingresos · Rojo: egresos · Mejor mes: " +
+            new Date(mejor.mes + "-15T12:00:00")
+              .toLocaleDateString("es-PE", { month: "long", year: "numeric" }) +
+            " (" + formatoSoles(mejor.ingresos - mejor.egresos) + ")"
+          : "No hay datos en los últimos 12 meses.";
+      } catch (error) {
+        estado.textContent = "No se pudo cargar el balance.";
       }
     }
 

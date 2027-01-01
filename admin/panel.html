@@ -1202,6 +1202,13 @@
   </div>
 
 
+  <!-- SELECTOR DE MES -->
+  <div style="margin-bottom:16px;">
+    <label for="mesIngresos" style="font-size:13px;margin-right:8px;">Mes</label>
+    <input type="month" id="mesIngresos" style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;">
+    <p id="estadoMes" role="status" style="font-size:13px;margin-top:8px;color:#64748b;"></p>
+  </div>
+
   <!-- TARJETAS DE INGRESOS -->
 
   <div class="cards">
@@ -1220,12 +1227,12 @@
 
       </div>
 
-      <div class="card-value">
+      <div class="card-value" id="mesTotal">
         S/ 0.00
       </div>
 
       <div class="card-note">
-        Total recibido este mes
+        Total recibido en el mes
       </div>
 
     </div>
@@ -1245,7 +1252,7 @@
 
       </div>
 
-      <div class="card-value">
+      <div class="card-value" id="mesCantidad">
         0
       </div>
 
@@ -1270,7 +1277,7 @@
 
       </div>
 
-      <div class="card-value">
+      <div class="card-value" id="mesPromedio">
         S/ 0.00
       </div>
 
@@ -1295,12 +1302,12 @@
 
       </div>
 
-      <div class="card-value">
+      <div class="card-value" id="mesUltimo">
         S/ 0.00
       </div>
 
       <div class="card-note">
-        Última operación registrada
+        <span id="mesUltimoFecha">Último pago del mes</span>
       </div>
 
     </div>
@@ -1696,6 +1703,7 @@
       porId(menuId).addEventListener("click", function() {
         mostrarVista(menuId);
         if (menuId === "menuInicio") cargarResumen();
+        if (menuId === "menuIngresos") cargarMes();
       });
     });
 
@@ -1745,6 +1753,102 @@
         Object.values(tarjetas).forEach((t) => t.textContent = "—");
         estado.textContent =
           "No se pudo cargar el resumen: " + error.message;
+      }
+    }
+
+
+    // INGRESOS POR MES
+
+    let consultaMes = 0;
+
+    porId("mesIngresos").value = fechaDeHoy().slice(0, 7);
+    porId("mesIngresos").addEventListener("change", cargarMes);
+
+    function filaMensaje(texto) {
+      const cuerpo = porId("tablaIngresos");
+      cuerpo.textContent = "";
+      const celda = cuerpo.insertRow().insertCell();
+      celda.colSpan = 8;
+      celda.style.cssText = "padding:35px;text-align:center;color:#94a3b8;font-size:13px;";
+      celda.textContent = texto;
+    }
+
+    async function cargarMes() {
+      const mes = porId("mesIngresos").value;
+      if (!mes) return;
+
+      const numero = ++consultaMes;
+      const estado = porId("estadoMes");
+      const tarjetas = ["mesTotal", "mesCantidad", "mesPromedio", "mesUltimo"].map(porId);
+
+      tarjetas.forEach((t) => t.textContent = "...");
+      porId("mesUltimoFecha").textContent = "Último pago del mes";
+      estado.textContent = "Cargando...";
+      filaMensaje("Cargando...");
+
+      try {
+        const respuesta = await fetch("/api/finanzas", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({ accion: "ingresosMes", datos: { mes } })
+        });
+
+        const resultado = await respuesta.json().catch(() => null);
+
+        // Si ya se eligió otro mes, se descarta esta respuesta
+        if (numero !== consultaMes) return;
+
+        if (respuesta.status === 401) {
+          window.location.href = "/admin/";
+          return;
+        }
+
+        if (!resultado || !resultado.ok || !Array.isArray(resultado.pagos)) {
+          throw new Error((resultado && resultado.mensaje) || "Respuesta no válida.");
+        }
+
+        const pagos = resultado.pagos;
+        const montos = pagos.map((p) => p.monto).filter((m) => typeof m === "number");
+        const total = montos.reduce((suma, m) => suma + m, 0);
+        const ultimo = pagos[pagos.length - 1];
+
+        porId("mesTotal").textContent = formatoSoles(total);
+        porId("mesCantidad").textContent = pagos.length;
+        porId("mesPromedio").textContent = formatoSoles(montos.length ? total / montos.length : 0);
+        porId("mesUltimo").textContent = formatoSoles(ultimo ? ultimo.monto || 0 : 0);
+        if (ultimo) porId("mesUltimoFecha").textContent = ultimo.fecha + " · " + ultimo.alumno;
+
+        const avisos = [];
+        if (montos.length < pagos.length) avisos.push((pagos.length - montos.length) + " pago(s) con monto ilegible");
+        if (resultado.sinFecha) avisos.push(resultado.sinFecha + " fila(s) sin fecha válida en la hoja");
+        estado.textContent = avisos.join(" · ");
+
+        if (!pagos.length) {
+          filaMensaje("No hay pagos en este mes.");
+          return;
+        }
+
+        const cuerpo = porId("tablaIngresos");
+        cuerpo.textContent = "";
+
+        // Los más recientes primero
+        for (const p of pagos.slice().reverse()) {
+          const fila = cuerpo.insertRow();
+          [p.fecha, p.alumno, p.curso,
+           typeof p.monto === "number" ? formatoSoles(p.monto) : "",
+           p.metodo, p.operacion, p.cuenta, p.colaborador
+          ].forEach((valor) => {
+            const celda = fila.insertCell();
+            celda.style.cssText = "padding:11px 12px;font-size:13px;border-bottom:1px solid #eef2f6;";
+            celda.textContent = valor || "—";
+          });
+        }
+      } catch (error) {
+        if (numero !== consultaMes) return;
+        tarjetas.forEach((t) => t.textContent = "—");
+        estado.textContent = "No se pudo cargar el mes: " + error.message;
+        filaMensaje("Sin datos.");
       }
     }
 
@@ -1945,6 +2049,7 @@ document
 
       formulario.reset();
       prepararFecha();
+      cargarMes();
 
     } catch (error) {
       console.error(error);

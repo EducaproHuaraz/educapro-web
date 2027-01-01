@@ -101,7 +101,11 @@ export async function onRequest(context) {
     accion === "buscarAlumno" &&
     /^[0-9A-Z]{8,12}$/.test(solicitud.datos?.dni || "");
 
-  if (!esResumen && !esPago && !esBusqueda) {
+  const esMes =
+    accion === "ingresosMes" &&
+    /^[0-9]{4}-[0-9]{2}$/.test(solicitud.datos?.mes || "");
+
+  if (!esResumen && !esPago && !esBusqueda && !esMes) {
     return json({ ok: false, mensaje: "Datos de solicitud inválidos." }, 400);
   }
 

@@ -670,3 +670,29 @@ color:#fff;
   outline: 2px solid #2563eb;
   outline-offset: 1px;
 }
+/* ===== AJUSTES DE LISTAS ===== */
+#respuesta{text-align:center;font-weight:600;}
+.pagina-matricula .matricula-wrapper{width:100%;display:flex;justify-content:center;padding:30px 16px;}
+.pagina-matricula .cursos-lista{max-height:260px;overflow-y:auto;padding:0;}
+.pagina-matricula .cursos-lista:hover{background:transparent;}
+.pagina-matricula .select-options{max-height:340px;overflow-y:auto;}
+.pagina-matricula button:disabled{opacity:.6;cursor:wait;}
+.pagina-matricula .terminos input{width:18px;height:18px;flex:none;}
+
+/* ===== TABLET ===== */
+@media (max-width:900px){
+  .header-container{flex-direction:column;gap:8px;padding:10px 12px;}
+  .header{position:static;}
+  .header .logo{height:64px;}
+  .menu{flex-wrap:wrap;justify-content:center;gap:4px;}
+  .menu a{padding:9px 12px;font-size:14px;}
+}
+
+/* ===== CELULAR ===== */
+@media (max-width:600px){
+  .pagina-matricula .matricula-wrapper{padding:18px 12px;}
+  .pagina-matricula .matricula-card{padding:28px 18px;gap:16px;}
+  .pagina-matricula h1{font-size:30px;}
+  /* 16px evita que el iPhone haga zoom al escribir */
+  .pagina-matricula input,.pagina-matricula .search{font-size:16px;}
+}

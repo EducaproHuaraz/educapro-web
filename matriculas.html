@@ -11,7 +11,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/matriculas.css">
+    <link rel="stylesheet" href="css/matriculas.css?v=2">
 </head>
 
 <body class="pagina-matricula">
@@ -53,8 +53,8 @@
   </div>
 
   <div class="campo">
-    <label>DNI</label>
-    <input type="text" name="dni" required>
+    <label>DNI o carné de extranjería</label>
+    <input type="text" name="dni" required minlength="8" maxlength="12" pattern="[0-9A-Za-z]{8,12}" title="DNI o carné de extranjería: de 8 a 12 caracteres, sin espacios">
   </div>
 
   <div class="campo">
@@ -69,7 +69,7 @@
 
   <div class="campo">
     <label>Teléfono</label>
-    <input type="text" name="telefono" required>
+    <input type="text" name="telefono" inputmode="tel" required>
   </div>
 
 <div class="campo">
@@ -92,6 +92,7 @@
       <div>Cargando cursos...</div>
     </div>
   </div>
+</div>
 </div>
 
 <div class="campo">
@@ -158,7 +159,7 @@
 </main>
 
 <footer class="footer">
-  © 2026 EducaPro
+  © 2027 EducaPro
 </footer>
 
 <script>
@@ -205,6 +206,7 @@ document.querySelectorAll(".custom-select").forEach(select => {
 
   // Buscar cursos
   if (search) {
+    search.addEventListener("keydown", e => { if (e.key === "Enter") e.preventDefault(); });
     search.addEventListener("input", () => {
       const filtro = search.value.trim().toLocaleLowerCase("es");
 
@@ -231,6 +233,24 @@ async function enviarMatricula(e){
   e.preventDefault();
 
   const form = document.getElementById("formMatricula");
+  const aviso = document.getElementById("respuesta");
+  const boton = form.querySelector("button[type='submit']");
+
+  // Las listas desplegables son obligatorias
+  const faltan = [["curso", "curso"], ["nivel", "nivel académico"], ["modalidad", "modalidad de pago"]]
+    .filter(([campo]) => !form.elements[campo].value)
+    .map(([, nombre]) => nombre);
+
+  if (faltan.length) {
+    aviso.textContent = "Falta elegir: " + faltan.join(", ");
+    aviso.style.color = "#b91c1c";
+    aviso.style.display = "block";
+    return;
+  }
+
+  aviso.textContent = "";
+  boton.disabled = true;
+  boton.textContent = "Enviando...";
 
   const data = {
     nombres: form.nombres.value,
@@ -267,8 +287,9 @@ if (respuesta){
     form.reset();
 
     // reset selects personalizados
-    document.querySelectorAll(".select-selected").forEach(el => {
-      el.innerText = "Seleccione";
+    const textos = ["Selecciona un curso", "Seleccione nivel", "Seleccione"];
+    document.querySelectorAll(".select-selected").forEach((el, i) => {
+      el.textContent = textos[i];
     });
 
     document.querySelectorAll(".custom-select input[type='hidden']").forEach(el => {
@@ -280,8 +301,12 @@ if (respuesta){
 
     const respuesta = document.getElementById("respuesta");
     if (respuesta){
-      respuesta.innerText = "❌ Error al enviar";
+      respuesta.innerText = "❌ Error al enviar. Revisa tu conexión e inténtalo de nuevo.";
+      respuesta.style.color = "#b91c1c";
     }
+  } finally {
+    boton.disabled = false;
+    boton.textContent = "Enviar matrícula";
   }
 }
 

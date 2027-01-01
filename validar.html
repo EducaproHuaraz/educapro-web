@@ -32,7 +32,6 @@
   </div>
 </header>
 
-<main>
 <main class="validacion-page">
 
     <section class="validacion-hero">
@@ -50,7 +49,7 @@
         <div class="buscador-certificado">
 
             <label for="dni">
-                Número de DNI
+                DNI o carné de extranjería
             </label>
 
             <div class="input-grupo">
@@ -59,8 +58,8 @@
                     type="text"
                     id="dni"
                     placeholder="Ingresa tu número de DNI"
-                    maxlength="9"
-                    inputmode="numeric"
+                    maxlength="12"
+                    inputmode="text"
                     autocomplete="off"
                 >
 
@@ -71,7 +70,7 @@
             </div>
 
             <p class="buscador-ayuda">
-                Ingresa los 8 dígitos de tu DNI para consultar tus certificados.
+                Ingresa tu DNI o carné de extranjería para consultar tus certificados.
             </p>
 
         </div>
@@ -82,8 +81,16 @@
 
 </main>
 <script>
+function escapar(valor) {
+  return String(valor ?? "").replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
 
+document.getElementById("dni").addEventListener("keydown", e => {
+  if (e.key === "Enter") validar();
+});
 
+function validar() {
 
   const dni = document.getElementById("dni").value.trim();
   const contenedor = document.getElementById("resultado");
@@ -130,7 +137,7 @@
     let html = `
       <div class="resultado-titulo">
         ✔ Registro verificado en la base de datos de EducaPro
-      </div>function validar() {
+      </div>
     `;
 
     data.cursos.forEach(curso => {
@@ -167,20 +174,20 @@
           <div class="cert-body">
 
             <p class="nombre">
-              ${curso.nombreCompleto || ""}
+              ${escapar(curso.nombreCompleto || "")}
             </p>
 
             <div class="cert-info">
               <span>Curso</span>
               <strong>
-                ${curso.cursoInscrito || "No registrado"}
+                ${escapar(curso.cursoInscrito || "No registrado")}
               </strong>
             </div>
 
             <div class="cert-info">
               <span>Código</span>
               <strong class="codigo">
-                ${curso.codigoCertificado || "Pendiente"}
+                ${escapar(curso.codigoCertificado || "Pendiente")}
               </strong>
             </div>
 
@@ -202,7 +209,7 @@
               ? `
                 <div class="cert-info">
                   <span>Calificación</span>
-                  <strong>${curso.calificacion}</strong>
+                  <strong>${escapar(curso.calificacion)}</strong>
                 </div>
               `
               : ""
@@ -218,7 +225,7 @@
                   : "rechazado"
               }">
 
-                ${curso.estado || "PENDIENTE"}
+                ${escapar(curso.estado || "PENDIENTE")}
 
               </span>
 
@@ -230,7 +237,7 @@
                 <div class="certificado-extra">
                   <p>
                     <strong>Observación:</strong>
-                    ${curso.observacion}
+                    ${escapar(curso.observacion)}
                   </p>
                 </div>
               `
@@ -282,7 +289,7 @@
 
 </script>
 <footer>
-  © 2026 EducaPro
+  © 2027 EducaPro
 </footer>
 <a href="https://wa.me/51919133859?text=Hola%20quiero%20información%20sobre%20los%20certificados%20de%20EducaPro"
    class="whatsapp"
@@ -292,4 +299,3 @@
 </a>
 </body>
 </html>
-

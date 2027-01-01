@@ -449,6 +449,7 @@
       background: transparent;
     }
 
+    @media (min-width: 751px) { #filtrosEgresos { grid-template-columns: 2fr 1fr 1fr; } }
     .buscador { display: flex; gap: 10px; margin-bottom: 14px; }
     .buscador input { flex: 1; max-width: 280px; min-width: 0; padding: 11px; border: 1px solid #cbd5e1; border-radius: 8px; }
     .buscador button { padding: 11px 18px; border: none; border-radius: 8px; background: #174b78; color: white; font-weight: 600; cursor: pointer; }
@@ -681,12 +682,7 @@
         </button>
 
 
-        <button
-          type="button"
-          class="menu-item"
-          disabled
-          title="Próximamente"
-        >
+        <button type="button" class="menu-item" id="menuEgresos">
 
           <span class="menu-icon">📤</span>
 
@@ -1591,6 +1587,60 @@
 
 </div>
 
+<!-- VISTA EGRESOS -->
+<div id="egresosView" style="display:none;">
+
+  <div class="welcome">
+    <h2>Egresos</h2>
+    <p>Gastos de EducaPro por mes.</p>
+  </div>
+
+  <div style="margin-bottom:16px;">
+    <label for="mesEgresos" style="font-size:13px;margin-right:8px;">Mes</label>
+    <select id="mesEgresos" style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white;"></select>
+    <p id="estadoEgresos" role="status" style="font-size:13px;margin-top:8px;color:#64748b;"></p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-top"><span class="card-label">Egresos del mes</span></div>
+      <div class="card-value" id="egTotal">—</div>
+      <div class="card-note" id="egTotalNota">Total gastado en el mes</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="card-label">Gastos registrados</span></div>
+      <div class="card-value" id="egCantidad">—</div>
+      <div class="card-note" id="egCantidadNota">Operaciones del mes</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="card-label">Promedio por gasto</span></div>
+      <div class="card-value" id="egPromedio">—</div>
+      <div class="card-note" id="egPromedioNota">Promedio de operaciones</div>
+    </div>
+    <div class="card">
+      <div class="card-top"><span class="card-label">Gasto mayor</span></div>
+      <div class="card-value" id="egMayor">—</div>
+      <div class="card-note" id="egMayorNota">El más alto del mes</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="filtros" id="filtrosEgresos">
+      <input type="text" id="buscarEgreso" placeholder="🔎 Buscar descripción" aria-label="Buscar descripción" style="padding:11px;border:1px solid #dbe3eb;border-radius:8px;">
+      <select id="filtroCategoria" aria-label="Categoría" style="padding:11px;border:1px solid #dbe3eb;border-radius:8px;background:white;"></select>
+      <select id="filtroResponsable" aria-label="Responsable" style="padding:11px;border:1px solid #dbe3eb;border-radius:8px;background:white;"></select>
+    </div>
+    <p id="totalEgresos" style="text-align:right;font-weight:700;font-size:14px;margin-bottom:10px;"></p>
+    <div class="tabla-alumno">
+      <table>
+        <thead><tr><th>FECHA</th><th>DESCRIPCIÓN</th><th>RESPONSABLE</th><th>MONTO</th><th>ESTADO</th><th>CATEGORÍA</th><th>DETALLES</th></tr></thead>
+        <tbody id="tablaEgresos"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
 <!-- VISTA ALUMNOS -->
 <div id="alumnosView" style="display:none;">
 
@@ -1690,6 +1740,7 @@
     const vistas = {
       menuInicio: "dashboardView",
       menuIngresos: "ingresosView",
+      menuEgresos: "egresosView",
       menuAlumnos: "alumnosView"
     };
 
@@ -1706,6 +1757,7 @@
         mostrarVista(menuId);
         if (menuId === "menuInicio") cargarResumen();
         if (menuId === "menuIngresos") cargarMes();
+        if (menuId === "menuEgresos") cargarEgresos();
       });
     });
 
@@ -1770,7 +1822,9 @@
         const d = new Date(hoy.getFullYear(), hoy.getMonth() - i, 1);
         const valor = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
         const texto = d.toLocaleDateString("es-PE", { month: "long", year: "numeric" });
-        porId("mesIngresos").add(new Option(texto.charAt(0).toUpperCase() + texto.slice(1), valor));
+        const nombre = texto.charAt(0).toUpperCase() + texto.slice(1);
+        porId("mesIngresos").add(new Option(nombre, valor));
+        porId("mesEgresos").add(new Option(nombre, valor));
       }
     })();
 
@@ -1916,6 +1970,110 @@
         filaMensaje("Sin datos.");
       }
     }
+
+
+    // EGRESOS POR MES
+
+    let gastosDelMes = [];
+    let consultaEgresos = 0;
+
+    function mostrarGastos() {
+      const texto = sinTildes(porId("buscarEgreso").value);
+      const categoria = porId("filtroCategoria").value;
+      const responsable = porId("filtroResponsable").value;
+
+      const visibles = gastosDelMes.filter((g) =>
+        sinTildes(g.descripcion).includes(texto) &&
+        (!categoria || sinTildes(g.categoria) === categoria) &&
+        (!responsable || sinTildes(g.responsable) === responsable));
+
+      const total = visibles.reduce((suma, g) => suma + (g.monto || 0), 0);
+      porId("totalEgresos").textContent =
+        visibles.length + " gasto(s) · Total: " + formatoSoles(total);
+
+      const cuerpo = porId("tablaEgresos");
+      cuerpo.textContent = "";
+
+      if (!visibles.length) {
+        const celda = cuerpo.insertRow().insertCell();
+        celda.colSpan = 7;
+        celda.textContent = "No hay gastos para mostrar.";
+        return;
+      }
+
+      for (const g of visibles.slice().reverse()) {
+        const fila = cuerpo.insertRow();
+        [g.fecha, g.descripcion, g.responsable,
+         typeof g.monto === "number" ? formatoSoles(g.monto) : "",
+         g.estado, g.categoria, g.detalles
+        ].forEach((valor) => fila.insertCell().textContent = valor || "—");
+      }
+    }
+
+    async function cargarEgresos() {
+      const mes = porId("mesEgresos").value;
+      const numero = ++consultaEgresos;
+      const estado = porId("estadoEgresos");
+      const tarjetas = ["egTotal", "egCantidad", "egPromedio", "egMayor"].map(porId);
+
+      gastosDelMes = [];
+      tarjetas.forEach((t) => t.textContent = "...");
+      porId("egMayorNota").textContent = "El más alto del mes";
+      porId("tablaEgresos").textContent = "";
+      porId("totalEgresos").textContent = "";
+      estado.textContent = "Cargando...";
+
+      try {
+        const respuesta = await fetch("/api/finanzas", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({ accion: "egresosMes", datos: { mes } })
+        });
+
+        const resultado = await respuesta.json().catch(() => null);
+
+        if (numero !== consultaEgresos) return;
+
+        if (respuesta.status === 401) {
+          window.location.href = "/admin/";
+          return;
+        }
+
+        if (!resultado || !resultado.ok || !Array.isArray(resultado.gastos)) {
+          throw new Error((resultado && resultado.mensaje) || "Respuesta no válida.");
+        }
+
+        gastosDelMes = resultado.gastos;
+        const conMonto = gastosDelMes.filter((g) => typeof g.monto === "number");
+        const total = conMonto.reduce((suma, g) => suma + g.monto, 0);
+        const mayor = conMonto.reduce((m, g) => !m || g.monto > m.monto ? g : m, null);
+
+        porId("egTotal").textContent = formatoSoles(total);
+        porId("egCantidad").textContent = gastosDelMes.length;
+        porId("egPromedio").textContent = formatoSoles(conMonto.length ? total / conMonto.length : 0);
+        porId("egMayor").textContent = formatoSoles(mayor ? mayor.monto : 0);
+        if (mayor) porId("egMayorNota").textContent = mayor.descripcion;
+
+        const avisos = [];
+        if (conMonto.length < gastosDelMes.length) avisos.push((gastosDelMes.length - conMonto.length) + " gasto(s) con monto ilegible");
+        if (resultado.sinFecha) avisos.push(resultado.sinFecha + " fila(s) sin fecha válida en la hoja");
+        estado.textContent = avisos.join(" · ");
+
+        llenarFiltro("filtroCategoria", "Todas las categorías", gastosDelMes.map((g) => g.categoria));
+        llenarFiltro("filtroResponsable", "Todos los responsables", gastosDelMes.map((g) => g.responsable));
+        mostrarGastos();
+      } catch (error) {
+        if (numero !== consultaEgresos) return;
+        tarjetas.forEach((t) => t.textContent = "—");
+        estado.textContent = "No se pudo cargar el mes: " + error.message;
+      }
+    }
+
+    porId("mesEgresos").addEventListener("change", cargarEgresos);
+    ["buscarEgreso", "filtroCategoria", "filtroResponsable"].forEach((id) => {
+      porId(id).addEventListener("input", mostrarGastos);
+    });
 
 
     // BUSCADOR DE ALUMNOS

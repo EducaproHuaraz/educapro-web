@@ -102,7 +102,7 @@ export async function onRequest(context) {
     /^[0-9A-Z]{8,12}$/.test(solicitud.datos?.dni || "");
 
   const esMes =
-    accion === "ingresosMes" &&
+    (accion === "ingresosMes" || accion === "egresosMes") &&
     /^[0-9]{4}-[0-9]{2}$/.test(solicitud.datos?.mes || "");
 
   if (!esResumen && !esPago && !esBusqueda && !esMes) {

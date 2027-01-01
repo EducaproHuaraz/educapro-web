@@ -1205,7 +1205,7 @@
   <!-- SELECTOR DE MES -->
   <div style="margin-bottom:16px;">
     <label for="mesIngresos" style="font-size:13px;margin-right:8px;">Mes</label>
-    <input type="month" id="mesIngresos" style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;">
+    <select id="mesIngresos" style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white;"></select>
     <p id="estadoMes" role="status" style="font-size:13px;margin-top:8px;color:#64748b;"></p>
   </div>
 
@@ -1423,7 +1423,7 @@
       <input
         type="text"
         id="buscarIngreso"
-        placeholder="🔎 Buscar alumno o DNI"
+        placeholder="🔎 Buscar alumno" aria-label="Buscar alumno"
         style="
           padding:11px 12px;
           border:1px solid #dbe3eb;
@@ -1435,7 +1435,7 @@
 
       <input
         type="date"
-        id="fechaDesdeIngreso"
+        id="fechaDesdeIngreso" title="Desde" aria-label="Desde"
         style="
           padding:11px 12px;
           border:1px solid #dbe3eb;
@@ -1447,7 +1447,7 @@
 
       <input
         type="date"
-        id="fechaHastaIngreso"
+        id="fechaHastaIngreso" title="Hasta" aria-label="Hasta"
         style="
           padding:11px 12px;
           border:1px solid #dbe3eb;
@@ -1496,6 +1496,8 @@
 
     </div>
 
+
+    <p id="totalFiltrado" style="text-align:right;font-weight:700;font-size:14px;margin-bottom:10px;"></p>
 
     <!-- TABLA -->
 
@@ -1761,8 +1763,85 @@
 
     let consultaMes = 0;
 
-    porId("mesIngresos").value = fechaDeHoy().slice(0, 7);
-    porId("mesIngresos").addEventListener("change", cargarMes);
+    // Lista con los últimos 24 meses
+    (function llenarMeses() {
+      const hoy = new Date();
+      for (let i = 0; i < 24; i++) {
+        const d = new Date(hoy.getFullYear(), hoy.getMonth() - i, 1);
+        const valor = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+        const texto = d.toLocaleDateString("es-PE", { month: "long", year: "numeric" });
+        porId("mesIngresos").add(new Option(texto.charAt(0).toUpperCase() + texto.slice(1), valor));
+      }
+    })();
+
+    // FILTROS DE LA TABLA
+    let pagosDelMes = [];
+
+    const sinTildes = (t) => String(t || "").normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toUpperCase();
+
+    function llenarFiltro(id, textoTodos, valores) {
+      const lista = porId(id);
+      const elegido = lista.value;
+      const unicos = [...new Set(valores.map(sinTildes).filter(Boolean))].sort();
+      lista.textContent = "";
+      lista.add(new Option(textoTodos, ""));
+      unicos.forEach((v) => lista.add(new Option(v, v)));
+      lista.value = unicos.includes(elegido) ? elegido : "";
+    }
+
+    function mostrarPagos() {
+      const texto = sinTildes(porId("buscarIngreso").value);
+      const desde = porId("fechaDesdeIngreso").value;
+      const hasta = porId("fechaHastaIngreso").value;
+      const curso = porId("filtroCursoIngreso").value;
+      const colaborador = porId("filtroColaboradorIngreso").value;
+
+      const visibles = pagosDelMes.filter((p) => {
+        // "dd/MM/yyyy" pasa a "yyyy-MM-dd" para poder comparar
+        const fecha = p.fecha.split("/").reverse().join("-");
+        return sinTildes(p.alumno).includes(texto) &&
+          (!desde || fecha >= desde) &&
+          (!hasta || fecha <= hasta) &&
+          (!curso || sinTildes(p.curso) === curso) &&
+          (!colaborador || sinTildes(p.colaborador) === colaborador);
+      });
+
+      const total = visibles.reduce((suma, p) => suma + (p.monto || 0), 0);
+      porId("totalFiltrado").textContent =
+        visibles.length + " pago(s) · Total: " + formatoSoles(total);
+
+      if (!visibles.length) {
+        filaMensaje(pagosDelMes.length ? "Ningún pago coincide con los filtros." : "No hay pagos en este mes.");
+        return;
+      }
+
+      const cuerpo = porId("tablaIngresos");
+      cuerpo.textContent = "";
+
+      // Los más recientes primero
+      for (const p of visibles.slice().reverse()) {
+        const fila = cuerpo.insertRow();
+        [p.fecha, p.alumno, p.curso,
+         typeof p.monto === "number" ? formatoSoles(p.monto) : "",
+         p.metodo, p.operacion, p.cuenta, p.colaborador
+        ].forEach((valor) => {
+          const celda = fila.insertCell();
+          celda.style.cssText = "padding:11px 12px;font-size:13px;border-bottom:1px solid #eef2f6;";
+          celda.textContent = valor || "—";
+        });
+      }
+    }
+
+    ["buscarIngreso", "fechaDesdeIngreso", "fechaHastaIngreso",
+     "filtroCursoIngreso", "filtroColaboradorIngreso"].forEach((id) => {
+      porId(id).addEventListener("input", mostrarPagos);
+    });
+    porId("mesIngresos").addEventListener("change", function() {
+      porId("fechaDesdeIngreso").value = "";
+      porId("fechaHastaIngreso").value = "";
+      cargarMes();
+    });
 
     function filaMensaje(texto) {
       const cuerpo = porId("tablaIngresos");
@@ -1785,6 +1864,8 @@
       porId("mesUltimoFecha").textContent = "Último pago del mes";
       estado.textContent = "Cargando...";
       filaMensaje("Cargando...");
+      porId("totalFiltrado").textContent = "";
+      pagosDelMes = [];
 
       try {
         const respuesta = await fetch("/api/finanzas", {
@@ -1824,26 +1905,10 @@
         if (resultado.sinFecha) avisos.push(resultado.sinFecha + " fila(s) sin fecha válida en la hoja");
         estado.textContent = avisos.join(" · ");
 
-        if (!pagos.length) {
-          filaMensaje("No hay pagos en este mes.");
-          return;
-        }
-
-        const cuerpo = porId("tablaIngresos");
-        cuerpo.textContent = "";
-
-        // Los más recientes primero
-        for (const p of pagos.slice().reverse()) {
-          const fila = cuerpo.insertRow();
-          [p.fecha, p.alumno, p.curso,
-           typeof p.monto === "number" ? formatoSoles(p.monto) : "",
-           p.metodo, p.operacion, p.cuenta, p.colaborador
-          ].forEach((valor) => {
-            const celda = fila.insertCell();
-            celda.style.cssText = "padding:11px 12px;font-size:13px;border-bottom:1px solid #eef2f6;";
-            celda.textContent = valor || "—";
-          });
-        }
+        pagosDelMes = pagos;
+        llenarFiltro("filtroCursoIngreso", "Todos los cursos", pagos.map((p) => p.curso));
+        llenarFiltro("filtroColaboradorIngreso", "Todos los colaboradores", pagos.map((p) => p.colaborador));
+        mostrarPagos();
       } catch (error) {
         if (numero !== consultaMes) return;
         tarjetas.forEach((t) => t.textContent = "—");

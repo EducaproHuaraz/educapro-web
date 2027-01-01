@@ -721,3 +721,59 @@ margin-bottom:22px;
     text-align:center;
     margin:0 auto;
 }
+/*=========================================================
+AJUSTES
+==========================================================*/
+
+.beneficios, .cursos-home, .pasos, .cta-final{
+    display:block;
+}
+.cta-final{ text-align:center; }
+.hero-stats h2{ font-size:40px; color:var(--azul); line-height:1.2; }
+.hero .hero-stats p{ font-size:15px; margin:0; }
+a.curso-card{ display:block; color:inherit; }
+.ver-mas{ display:inline-block; margin-top:18px; color:var(--azul); font-weight:700; }
+
+/*=========================================================
+TABLET Y LAPTOP PEQUEÑA
+==========================================================*/
+
+@media (max-width:1000px){
+    .hero{ grid-template-columns:1fr; gap:40px; padding:24px 20px; }
+    .beneficios-grid, .curso-grid{ grid-template-columns:1fr; }
+    .pasos-grid{ grid-template-columns:repeat(2,1fr); }
+}
+
+/*=========================================================
+CELULAR
+==========================================================*/
+
+@media (max-width:700px){
+    .header-container{ flex-direction:column; gap:4px; padding:8px 12px; }
+    .header .logo{ height:52px; }
+    .menu{ flex-wrap:wrap; justify-content:center; gap:4px; }
+    .menu a{ padding:8px 10px; font-size:14px; border-radius:10px; }
+
+    .hero{ text-align:center; gap:32px; }
+    .hero-left{ align-items:center; }
+    .hero-badge{ width:auto; font-size:13px; padding:8px 14px; margin-bottom:18px; }
+    .hero h1{ font-size:clamp(32px,10vw,46px); line-height:1.1; margin-bottom:16px; }
+    .hero p{ font-size:16px; margin-bottom:24px; }
+    .hero-buttons{ flex-direction:column; width:100%; gap:12px; margin-bottom:28px; }
+    .btn-primary, .btn-secondary{ padding:15px 20px; text-align:center; }
+    .hero-stats{ width:100%; gap:8px; justify-content:space-between; }
+    .hero-stats > div{ flex:1; }
+    .hero-stats h2{ font-size:26px; }
+    .hero .hero-stats p{ font-size:13px; }
+
+    /* El panel decorativo repite las cifras: se oculta en celular */
+    .hero-right{ display:none; }
+
+    .beneficios, .cursos-home, .pasos, .cta-final{ margin:48px auto 24px; padding:0 20px; }
+    .section-title{ margin-bottom:32px; }
+    .section-title h2, .cta-final h2{ font-size:28px; line-height:1.25; }
+    .section-title p{ font-size:16px; }
+    .beneficio-card, .curso-card, .paso{ padding:26px; text-align:center; }
+    .numero{ margin:0 auto 16px; }
+    .pasos-grid{ grid-template-columns:1fr; }
+}

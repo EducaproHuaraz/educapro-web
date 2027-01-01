@@ -11,7 +11,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/validar.css">
+    <link rel="stylesheet" href="css/validar.css?v=2">
 </head>
 <body>
 
@@ -88,6 +88,18 @@ function escapar(valor) {
 
 document.getElementById("dni").addEventListener("keydown", e => {
   if (e.key === "Enter") validar();
+});
+
+document.getElementById("resultado").addEventListener("click", async e => {
+  const boton = e.target.closest(".btn-copiar");
+  if (!boton) return;
+  try {
+    await navigator.clipboard.writeText(boton.dataset.codigo);
+    boton.textContent = "✓ Copiado";
+  } catch {
+    boton.textContent = "No se pudo copiar";
+  }
+  setTimeout(() => { boton.textContent = "Copiar código"; }, 2000);
 });
 
 function validar() {
@@ -168,7 +180,12 @@ function validar() {
         <div class="cert-card">
 
           <div class="cert-header">
-            ✔ Certificado Verificado
+            ${
+              curso.estado === "APROBADO"
+              ? `<span class="cert-sello">✓</span>
+                 <span><b>Certificado auténtico</b><small>Verificado en los registros de EducaPro</small></span>`
+              : `✔ Registro encontrado`
+            }
           </div>
 
           <div class="cert-body">
@@ -239,6 +256,21 @@ function validar() {
                     <strong>Observación:</strong>
                     ${escapar(curso.observacion)}
                   </p>
+                </div>
+              `
+              : ""
+            }
+
+            ${
+              curso.estado === "APROBADO" && curso.codigoCertificado
+              ? `
+                <div class="cert-acciones">
+                  <button type="button" class="btn-copiar" data-codigo="${escapar(curso.codigoCertificado)}">Copiar código</button>
+                  <a class="btn-compartir" target="_blank" rel="noopener"
+                     href="https://wa.me/?text=${encodeURIComponent(
+                       "🎓 Certificado EducaPro verificado\nCurso: " + (curso.cursoInscrito || "") +
+                       "\nCódigo: " + curso.codigoCertificado +
+                       "\nhttps://educapro.org.pe")}">Compartir por WhatsApp</a>
                 </div>
               `
               : ""

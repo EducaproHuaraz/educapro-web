@@ -1,462 +1,779 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+/* ==========================================================
+   EDUCAPRO 2.0
+   INDEX.CSS
+   PARTE 1
+========================================================== */
 
-    <title>EducaPro | Formación y Certificación Profesional</title>
+:root{
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+--azul:#0B2C5F;
+--azul2:#154A95;
+--dorado:#D4A017;
+--gris:#6B7280;
+--grisClaro:#F5F7FB;
+--blanco:#FFFFFF;
+--radio:22px;
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+--sombra1:0 10px 30px rgba(0,0,0,.08);
+--sombra2:0 20px 60px rgba(0,0,0,.12);
 
-    <link rel="stylesheet" href="css/index.css">
-</head>
+}
 
-<body>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
 
-<header class="header">
+html{
+scroll-behavior:smooth;
+}
 
-    <div class="header-container">
+body{
 
-        <a href="index.html" class="logo-area">
-            <img src="img/logo-educapro.png" class="logo" alt="EducaPro">
-        </a>
+font-family:'Inter',sans-serif;
 
-        <nav class="menu">
-            <a class="activo" href="index.html">Inicio</a>
-            <a href="matriculas.html">Matrículas</a>
-            <a href="cursos.html">Cursos</a>
-            <a href="validar.html">Validar Certificado</a>
-            <a href="contacto.html">Contacto</a>
+background:#fff;
 
-        </nav>
+color:#1f2937;
 
-    </div>
+line-height:1.6;
 
-</header>
+overflow-x:hidden;
 
-<main>
+}
 
-<section class="hero">
+img{
 
-    <div class="hero-left">
+display:block;
 
-        <span class="hero-badge">
+max-width:100%;
 
-            🎓 Plataforma Profesional de Formación
+}
 
-        </span>
+a{
 
-        <h1>
+text-decoration:none;
 
-            Certificación Virtual
-            <span>válida, rápida y verificable.</span>
+}
 
-        </h1>
+/*=========================================================
+HEADER
+==========================================================*/
 
-        <p>
+.header{
 
-            Capacítate desde cualquier lugar del Perú con cursos elaborados para estudiantes,
-            profesionales, servidores públicos y trabajadores que buscan fortalecer su perfil
-            laboral mediante certificaciones verificables.
+position:sticky;
 
-        </p>
+top:0;
 
-        <div class="hero-buttons">
+z-index:999;
 
-            <a href="matriculas.html" class="btn-primary">
+background:#fff;
 
-                Matricúlate ahora
+box-shadow:0 4px 18px rgba(0,0,0,.05);
 
-            </a>
+}
 
-            <a href="validar.html" class="btn-secondary">
+.header-container{
 
-                Validar certificado
+max-width:1300px;
 
-            </a>
+margin:auto;
 
-        </div>
+display:flex;
 
-        <div class="hero-stats">
+justify-content:space-between;
 
-            <div>
+align-items:center;
 
-                <h2>
+padding:10px 30px;
 
-                    +<span class="contador" data-target="800">0</span>
+}
 
-                </h2>
+.header .logo{
 
-                <p>Alumnos certificados</p>
+height:80px;
+width:auto;
 
-            </div>
+}
 
-            <div>
+.menu{
 
-                <h2>
+    display:flex;
 
-                    +<span class="contador" data-target="250">0</span>
+    align-items:center;
 
-                </h2>
+    gap:10px;
 
-                <p>Cursos disponibles</p>
+}
 
-            </div>
+.menu a{
 
-            <div>
+    padding:12px 18px;
 
-                <h2>
+    border-radius:14px;
 
-                    <span class="contador" data-target="100">0</span>%
+    font-weight:600;
 
-                </h2>
+    color:#374151;
 
-                <p>Certificados verificables</p>
+    transition:.35s ease;
 
-            </div>
+}
 
-        </div>
+.menu a:hover{
 
-    </div>
+    background:#F3F6FB;
 
-    <div class="hero-right">
+    color:var(--azul);
 
-        <div class="dashboard-card dashboard-main">
+}
 
-            <div class="dashboard-header">
+.menu .activo{
 
-                <h3>EducaPro</h3>
+    background:linear-gradient(135deg,var(--azul),#1E5BBF);
 
-                <span class="online">
+    color:#fff;
 
-                    ● En línea
+    box-shadow:0 8px 22px rgba(11,44,95,.25);
 
-                </span>
+}
 
-            </div>
+/*=========================================================
+HERO
+==========================================================*/
 
-            <div class="dashboard-grid">
+.hero{
 
-                <div class="mini-card">
+max-width:1300px;
 
-                    <small>Alumnos</small>
+margin:auto;
 
-                    <strong>800+</strong>
+padding:20px 10px;
 
-                </div>
+display:grid;
 
-                <div class="mini-card">
+grid-template-columns:1.05fr .95fr;
 
-                    <small>Cursos</small>
+gap:90px;
 
-                    <strong>250</strong>
+align-items:center;
 
-                </div>
+min-height:20vh;
 
-                <div class="mini-card">
+}
 
-                    <small>Verificación</small>
+/*=========================================================
+IZQUIERDA
+==========================================================*/
 
-                    <strong>100%</strong>
+.hero-left{
 
-                </div>
+display:flex;
 
-                <div class="mini-card">
+flex-direction:column;
 
-                    <small>Disponible</small>
+justify-content:center;
 
-                    <strong>24/7</strong>
+}
 
-                </div>
+.hero-badge{
 
-            </div>
+display:inline-flex;
 
-            <div class="progress-area">
+align-items:center;
 
-                <div class="progress-text">
+gap:8px;
 
-                    Crecimiento EducaPro
+background:#EEF5FF;
 
-                    <strong>92%</strong>
+color:var(--azul);
 
-                </div>
+padding:12px 20px;
 
-                <div class="progress-bar">
+border-radius:50px;
 
-                    <div class="progress-fill"></div>
+font-size:17px;
 
-                </div>
+font-weight:700;
 
-            </div>
+width:max-content;
 
-        </div>
+margin-bottom:28px;
 
-        <div class="floating-card card-one">
+}
 
-            ✅ Certificados con validación digital
+.hero h1{
 
-        </div>
+font-size:66px;
 
-        <div class="floating-card card-two">
+line-height:1.05;
 
-            📚 Formación especializada
+margin-bottom:25px;
 
-        </div>
+}
 
-    </div>
+.hero h1 span{
 
-</section>
+color:var(--dorado);
 
-     <!-- ==========================
-         ¿POR QUÉ ELEGIR EDUCAPRO?
-    =========================== -->
+display:block;
 
-    <section class="beneficios">
+}
 
-        <div class="section-title">
+.hero p{
 
-            <span>¿Por qué EducaPro?</span>
+font-size:20px;
 
-            <h2>Una plataforma diseñada para impulsar tu crecimiento profesional</h2>
+color:#6B7280;
 
-            <p>
-                Nos enfocamos en brindar capacitación de calidad con certificados
-                verificables y acceso 100% virtual.
-            </p>
+max-width:620px;
 
-        </div>
+margin-bottom:40px;
 
-        <div class="beneficios-grid">
+}
 
-            <div class="beneficio-card">
+/*=========================================================
+BOTONES
+==========================================================*/
 
-                <div class="icono">🎓</div>
+.hero-buttons{
 
-                <h3>Certificación inmediata</h3>
+display:flex;
 
-                <p>
-                    Obtén tu certificado digital de manera rápida y segura.
-                </p>
+gap:18px;
 
-            </div>
+margin-bottom:45px;
 
-            <div class="beneficio-card">
+}
 
-                <div class="icono">✅</div>
+.btn-primary{
 
-                <h3>Validación en línea</h3>
+background:var(--azul);
 
-                <p>
-                    Todos los certificados cuentan con sistema de verificación digital.
-                </p>
+color:#fff;
 
-            </div>
+padding:18px 34px;
 
-            <div class="beneficio-card">
+border-radius:14px;
 
-                <div class="icono">📚</div>
+font-weight:700;
 
-                <h3>Más de 120 cursos</h3>
+transition:.30s;
 
-                <p>
-                    Formación en ofimática, gestión pública, educación y muchas áreas más.
-                </p>
+box-shadow:var(--sombra1);
 
-            </div>
+}
 
-        </div>
+.btn-primary:hover{
 
-    </section>
+transform:translateY(-5px);
 
+background:#123E82;
 
-    <!-- ==========================
-         CURSOS DESTACADOS
-    =========================== -->
+}
 
-    <section class="cursos-home">
+.btn-secondary{
 
-        <div class="section-title">
+padding:18px 34px;
 
-            <span>Cursos destacados</span>
+border:2px solid var(--azul);
 
-            <h2>Capacítate con nuestros programas más solicitados</h2>
+border-radius:14px;
 
-        </div>
+font-weight:700;
 
-        <div class="curso-grid">
+color:var(--azul);
 
-            <div class="curso-card">
+transition:.30s;
 
-                <h3>Ofimática Profesional</h3>
+}
 
-                <p>Word, Excel, PowerPoint y herramientas digitales.</p>
+.btn-secondary:hover{
 
-            </div>
+background:var(--azul);
 
-            <div class="curso-card">
+color:#fff;
 
-                <h3>Microsoft Excel</h3>
+}
 
-                <p>Desde nivel básico hasta avanzado.</p>
+/*=========================================================
+ESTADISTICAS
+==========================================================*/
 
-            </div>
+.hero-stats{
 
-            <div class="curso-card">
+display:flex;
 
-                <h3>Gestión Pública</h3>
+gap:55px;
 
-                <p>SIAF, SIGA, SEACE y administración pública.</p>
+margin-top:10px;
 
-            </div>
+}
 
-        </div>
+.stat-box h2{
 
-    </section>
+font-size:44px;
 
+color:var(--azul);
 
-    <!-- ==========================
-         CÓMO FUNCIONA
-    =========================== -->
+}
 
-    <section class="pasos">
+.stat-box p{
 
-        <div class="section-title">
+margin-top:6px;
 
-            <span>Proceso</span>
+color:#6B7280;
 
-            <h2>Empieza en solo cuatro pasos</h2>
+font-size:15px;
 
-        </div>
+font-weight:500;
 
-        <div class="pasos-grid">
+}
+/*=========================================================
+DERECHA
+==========================================================*/
 
-            <div class="paso">
+.hero-right{
 
-                <div class="numero">1</div>
+display:flex;
 
-                <h3>Elige tu curso</h3>
+flex-direction:column;
 
-                <p>Selecciona el programa que deseas estudiar.</p>
+align-items:center;
 
-            </div>
+justify-content:center;
 
-            <div class="paso">
+gap:25px;
 
-                <div class="numero">2</div>
+}
 
-                <h3>Realiza tu matrícula</h3>
+/*=========================================================
+DASHBOARD
+==========================================================*/
 
-                <p>Completa el formulario desde cualquier dispositivo.</p>
+.dashboard-card{
 
-            </div>
+width:100%;
 
-            <div class="paso">
+max-width:470px;
 
-                <div class="numero">3</div>
+background:#fff;
 
-                <h3>Accede al contenido</h3>
+border-radius:28px;
 
-                <p>Empieza a estudiar de inmediato.</p>
+padding:32px;
 
-            </div>
+box-shadow:0 30px 70px rgba(0,0,0,.12);
 
-            <div class="paso">
+}
 
-                <div class="numero">4</div>
+.dashboard-header{
 
-                <h3>Obtén tu certificado</h3>
+display:flex;
 
-                <p>Recibe tu certificación con validación digital.</p>
+justify-content:space-between;
 
-            </div>
+align-items:center;
 
-        </div>
+margin-bottom:28px;
 
-    </section>
+}
 
+.dashboard-header h3{
 
-    <!-- ==========================
-         CTA FINAL
-    =========================== -->
+font-size:36px;
 
-    <section class="cta-final">
+color:var(--azul);
 
-        <h2>Da el siguiente paso en tu desarrollo profesional</h2>
+}
 
-        <p>
+.online{
 
-            Miles de estudiantes ya fortalecen su perfil con EducaPro.
+background:#EAF8EE;
 
-        </p>
+color:#16A34A;
 
-        <a href="matriculas.html" class="btn-primary">
+padding:8px 16px;
 
-            Quiero matricularme
+border-radius:30px;
 
-        </a>
+font-size:14px;
 
-    </section>
+font-weight:700;
 
-</main>
+}
 
+.dashboard-grid{
 
-<footer class="footer">
+display:grid;
 
-    <div class="footer-container">
+grid-template-columns:repeat(2,1fr);
 
-        <img src="img/logo-educapro.png" class="logo-footer" alt="EducaPro">
+gap:18px;
 
-        <p>
+margin-bottom:30px;
 
-            © 2026 EducaPro Formación y Certificación.
-            Todos los derechos reservados.
+}
 
-        </p>
+.mini-card{
 
-    </div>
+background:#F6F8FC;
 
-</footer>
+border-radius:18px;
 
+padding:22px;
 
-<script>
+transition:.30s;
 
-const counters = document.querySelectorAll('.contador');
+}
 
-counters.forEach(counter => {
+.mini-card:hover{
 
-    counter.innerText = '0';
+transform:translateY(-6px);
 
-    const updateCounter = () => {
+box-shadow:var(--sombra1);
 
-        const target = +counter.getAttribute('data-target');
+}
 
-        const current = +counter.innerText;
+.mini-card small{
 
-        const increment = target / 100;
+display:block;
 
-        if(current < target){
+color:#6B7280;
 
-            counter.innerText = Math.ceil(current + increment);
+font-size:14px;
 
-            setTimeout(updateCounter,18);
+margin-bottom:8px;
 
-        }else{
+}
 
-            counter.innerText = target;
+.mini-card strong{
 
-        }
+font-size:40px;
 
-    }
+color:var(--azul);
 
-    updateCounter();
+}
 
-});
+/*=========================================================
+BARRA
+==========================================================*/
 
-</script>
+.progress-area{
 
-</body>
+margin-top:15px;
 
-</html>
+}
+
+.progress-text{
+
+display:flex;
+
+justify-content:space-between;
+
+font-weight:700;
+
+margin-bottom:10px;
+
+color:var(--azul);
+
+}
+
+.progress-bar{
+
+height:12px;
+
+background:#E5E7EB;
+
+border-radius:50px;
+
+overflow:hidden;
+
+}
+
+.progress-fill{
+
+height:100%;
+
+width:92%;
+
+border-radius:50px;
+
+background:linear-gradient(90deg,var(--azul),var(--dorado));
+
+}
+
+/*=========================================================
+CHIPS
+==========================================================*/
+
+.hero-mini-grid{
+
+width:470px;
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:18px;
+
+}
+
+.hero-chip{
+
+background:#fff;
+
+padding:18px;
+
+border-radius:18px;
+
+text-align:center;
+
+font-weight:700;
+
+box-shadow:var(--sombra1);
+
+transition:.30s;
+
+}
+
+.hero-chip:hover{
+
+transform:translateY(-6px);
+
+}
+
+/*=========================================================
+SECCIONES
+==========================================================*/
+
+.beneficios,
+.cursos-home,
+.pasos,
+.cta-final{
+display:inline-block;
+max-width:1300px;
+
+ margin:80px auto 40px;
+
+padding:0 30px;
+
+}
+
+.section-title{
+
+text-align:center;
+
+margin-bottom:70px;
+
+}
+
+.section-title span{
+
+color:var(--dorado);
+
+font-weight:700;
+
+text-transform:uppercase;
+
+letter-spacing:2px;
+
+font-size:15px;
+
+}
+
+.section-title h2{
+
+font-size:48px;
+
+margin:15px 0;
+
+}
+
+.section-title p{
+
+max-width:720px;
+
+margin:auto;
+
+font-size:19px;
+
+color:#6B7280;
+
+}
+
+/*=========================================================
+CARDS
+==========================================================*/
+
+.beneficios-grid,
+.curso-grid,
+.pasos-grid{
+
+display:grid;
+
+gap:30px;
+
+}
+
+.beneficios-grid{
+
+grid-template-columns:repeat(3,1fr);
+
+}
+
+.curso-grid{
+
+grid-template-columns:repeat(3,1fr);
+
+}
+
+.pasos-grid{
+
+grid-template-columns:repeat(4,1fr);
+
+}
+
+.beneficio-card,
+.curso-card,
+.paso{
+
+background:#fff;
+
+padding:40px;
+
+border-radius:24px;
+
+box-shadow:var(--sombra1);
+
+transition:.35s;
+
+}
+
+.beneficio-card:hover,
+.curso-card:hover,
+.paso:hover{
+
+transform:translateY(-10px);
+
+box-shadow:var(--sombra2);
+
+}
+
+.icono{
+
+font-size:48px;
+
+margin-bottom:18px;
+
+}
+
+.numero{
+
+width:60px;
+
+height:60px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:var(--azul);
+
+border-radius:50%;
+
+color:#fff;
+
+font-size:24px;
+
+font-weight:700;
+
+margin-bottom:22px;
+
+}
+.logo-footer{
+
+    width:150px !important;
+
+    height:auto !important;
+
+    display:block;
+
+    margin:0 auto 20px;
+
+}
+.cta-final .btn-primary{
+
+    display:inline-block;
+
+    margin-top:35px;
+
+}
+.footer{
+    text-align:center;
+    padding:40px 20px;
+}
+.footer p{
+    text-align:center;
+    margin:0 auto;
+}
+/*=========================================================
+AJUSTES
+==========================================================*/
+
+.beneficios, .cursos-home, .pasos, .cta-final{
+    display:block;
+}
+.cta-final{ text-align:center; }
+.hero-stats h2{ font-size:40px; color:var(--azul); line-height:1.2; }
+.hero .hero-stats p{ font-size:15px; margin:0; }
+a.curso-card{ display:block; color:inherit; }
+.ver-mas{ display:inline-block; margin-top:18px; color:var(--azul); font-weight:700; }
+
+/*=========================================================
+TABLET Y LAPTOP PEQUEÑA
+==========================================================*/
+
+@media (max-width:1000px){
+    .hero{ grid-template-columns:1fr; gap:40px; padding:24px 20px; }
+    .beneficios-grid, .curso-grid{ grid-template-columns:1fr; }
+    .pasos-grid{ grid-template-columns:repeat(2,1fr); }
+}
+
+/*=========================================================
+CELULAR
+==========================================================*/
+
+@media (max-width:700px){
+    .header-container{ flex-direction:column; gap:4px; padding:8px 12px; }
+    .header .logo{ height:52px; }
+    .menu{ flex-wrap:wrap; justify-content:center; gap:4px; }
+    .menu a{ padding:8px 10px; font-size:14px; border-radius:10px; }
+
+    .hero{ text-align:center; gap:32px; }
+    .hero-left{ align-items:center; }
+    .hero-badge{ width:auto; font-size:13px; padding:8px 14px; margin-bottom:18px; }
+    .hero h1{ font-size:clamp(32px,10vw,46px); line-height:1.1; margin-bottom:16px; }
+    .hero p{ font-size:16px; margin-bottom:24px; }
+    .hero-buttons{ flex-direction:column; width:100%; gap:12px; margin-bottom:28px; }
+    .btn-primary, .btn-secondary{ padding:15px 20px; text-align:center; }
+    .hero-stats{ width:100%; gap:8px; justify-content:space-between; }
+    .hero-stats > div{ flex:1; }
+    .hero-stats h2{ font-size:26px; }
+    .hero .hero-stats p{ font-size:13px; }
+
+    /* El panel decorativo repite las cifras: se oculta en celular */
+    .hero-right{ display:none; }
+
+    .beneficios, .cursos-home, .pasos, .cta-final{ margin:48px auto 24px; padding:0 20px; }
+    .section-title{ margin-bottom:32px; }
+    .section-title h2, .cta-final h2{ font-size:28px; line-height:1.25; }
+    .section-title p{ font-size:16px; }
+    .beneficio-card, .curso-card, .paso{ padding:26px; text-align:center; }
+    .numero{ margin:0 auto 16px; }
+    .pasos-grid{ grid-template-columns:1fr; }
+}

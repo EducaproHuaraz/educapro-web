@@ -425,3 +425,41 @@ h1, h2, h3 {
   letter-spacing: 0.5px;
   color: #0b2c5f;
 }
+
+/* ===== CONTACTO PREMIUM ===== */
+.contacto{max-width:860px;padding:44px 20px 30px;}
+.contacto .hero-badge{margin:0 auto 20px;display:inline-flex;}
+.contacto h1{font-size:44px;line-height:1.15;margin-bottom:12px;}
+.contacto h1 span{color:var(--dorado);}
+.contacto .intro{color:#6B7280;font-size:17px;margin-bottom:32px;}
+.canales{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.canal{display:flex;flex-direction:column;align-items:center;gap:4px;padding:30px 18px;border-radius:22px;border:1px solid #e8ecf3;border-top:5px solid var(--dorado);background:#fff;color:#1f2937;box-shadow:0 16px 40px rgba(11,44,95,.10);transition:transform .3s;overflow-wrap:anywhere;}
+.canal:hover{transform:translateY(-5px);}
+.canal.principal{background:linear-gradient(145deg,#0B2C5F,#1E5BBF);color:#fff;border-color:transparent;border-top-color:var(--dorado);}
+.canal-icono{font-size:40px;}
+.canal b{font-size:20px;}
+.canal small{opacity:.75;font-size:13px;}
+.canal em{margin-top:14px;font-style:normal;font-weight:700;padding:11px 22px;border-radius:50px;background:#128C4A;color:#fff;}
+.canal:not(.principal) em{background:#0B2C5F;}
+.temas{margin-top:44px;}
+.temas h2{font-size:28px;}
+.temas p{color:#6B7280;font-size:14px;margin-bottom:18px;}
+.temas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.temas-grid a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px;border-radius:16px;background:#F5F7FB;border:1px solid #e2e8f3;color:#0B2C5F;font-weight:700;font-size:14px;}
+.temas-grid a span{font-size:28px;}
+.temas-grid a:hover{border-color:var(--dorado);background:#fff;}
+.validar-link{display:inline-block;margin-top:32px;color:#154A95;font-weight:600;}
+@media (max-width:900px){
+  .header{position:static;}
+  .header-container{flex-direction:column;gap:8px;padding:10px 12px;}
+  .header .logo{height:64px;}
+  .menu{flex-wrap:wrap;justify-content:center;gap:4px;}
+  .menu a{padding:9px 12px;font-size:14px;}
+}
+@media (max-width:600px){
+  .contacto{padding:28px 14px 20px;}
+  .contacto h1{font-size:31px;}
+  .canales{grid-template-columns:1fr;}
+  .temas-grid{grid-template-columns:1fr 1fr;}
+  .temas h2{font-size:23px;}
+}

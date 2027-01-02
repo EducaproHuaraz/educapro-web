@@ -847,3 +847,48 @@ font-size:15px;
 opacity:.95;
 
 }
+/* ===== CATALOGO PREMIUM ===== */
+main{max-width:1200px;padding:40px 20px;}
+.section-title>span{display:block;color:#D4A017;font-weight:800;letter-spacing:2px;font-size:14px;}
+.section-title h1{font-size:42px;margin:6px 0 10px;}
+.section-title p{max-width:640px;margin:0 auto 28px;color:#6B7280;}
+.buscador{margin-bottom:20px;padding:18px 24px;font-size:17px;border:1px solid #e5e7eb;box-shadow:0 12px 32px rgba(11,44,95,.08);}
+.filtros{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:32px;}
+.filtros button{border:1px solid #d7deea;background:#fff;color:#0B2C5F;border-radius:50px;padding:10px 18px;font:600 14px 'Inter',sans-serif;cursor:pointer;}
+.filtros button.activo{background:#0B2C5F;border-color:#0B2C5F;color:#fff;}
+.grid-cursos{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;padding-bottom:30px;}
+.card-curso{width:auto;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;padding:26px 16px 20px;border:1px solid #e8ecf3;box-shadow:0 10px 28px rgba(11,44,95,.08);}
+.card-curso::before{transform:scaleX(1);background:linear-gradient(90deg,#0B2C5F,#D4A017);}
+.card-curso:hover{transform:translateY(-6px);}
+.card-curso h3{font-family:'Inter',sans-serif;font-size:15px;line-height:1.4;overflow-wrap:anywhere;}
+.card-icono{width:56px;height:56px;flex:none;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;background:#EEF5FF;}
+.card-ver{font-size:13px;font-weight:700;color:#8a6608;}
+#sinResultados{grid-column:1/-1;}
+.btn-ficha{display:block;text-align:center;margin-top:12px;padding:15px;border:2px solid #0B2C5F;border-radius:14px;color:#0B2C5F;font-weight:700;}
+.footer{padding:24px 16px 90px;}
+.wa-flotante{position:fixed;right:16px;bottom:16px;z-index:1001;background:#128C4A;color:#fff;font-weight:700;font-size:15px;padding:14px 20px;border-radius:50px;box-shadow:0 10px 25px rgba(0,0,0,.25);}
+@media (max-width:900px){
+  .header{position:static;}
+  .header-container{flex-direction:column;gap:8px;padding:10px 12px;}
+  .header .logo{height:64px;}
+  .menu{flex-wrap:wrap;justify-content:center;gap:4px;}
+  .menu a{padding:9px 12px;font-size:14px;}
+}
+@media (max-width:600px){
+  main{padding:24px 12px;}
+  .section-title h1{font-size:32px;}
+  .section-title p{font-size:14px;margin-bottom:20px;}
+  .buscador{font-size:16px;padding:15px 18px;}
+  .filtros{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding-bottom:6px;margin-bottom:20px;}
+  .filtros button{flex:none;}
+  .grid-cursos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .card-curso{padding:20px 10px 16px;border-radius:18px;}
+  .card-curso h3{font-size:12.5px;letter-spacing:0;}
+  .modal-box{margin:20px auto;padding:24px 18px;}
+  .modal-box h2{font-size:24px;padding-right:10px;overflow-wrap:anywhere;}
+}
+.precio-curso select{width:100%;margin-bottom:14px;padding:13px 40px 13px 14px;border:none;border-radius:10px;background-color:#fff;color:#0B2C5F;font:600 15px 'Inter',sans-serif;}
+.modal-box .precio-curso h2{font-size:48px;margin:0;}
+#estadoCursos{margin-bottom:18px;color:#6B7280;font-size:14px;font-weight:600;}
+.btn-vermas{display:block;margin:0 auto 30px;padding:14px 30px;border:2px solid #0B2C5F;border-radius:50px;background:#fff;color:#0B2C5F;font:700 15px 'Inter',sans-serif;cursor:pointer;}
+.btn-vermas[hidden]{display:none;}

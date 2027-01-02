@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/cursos.css">
+    <link rel="stylesheet" href="css/cursos.css?v=2">
 </head>
 
 <body>
@@ -49,129 +49,17 @@
         >
     </div>
 
+    <div class="filtros" id="filtros"></div>
+
+    <p id="estadoCursos">Cargando cursos...</p>
     <div class="grid-cursos" id="gridCursos">
-
-        <div class="card-curso" data-curso="OFIMÁTICA PROFESIONAL">
-            <h3>OFIMÁTICA PROFESIONAL</h3>
-        </div>
-
-        <div class="card-curso" data-curso="GESTIÓN PÚBLICA">
-            <h3>GESTIÓN PÚBLICA</h3>
-        </div>
-
-        <div class="card-curso" data-curso="MICROSOFT EXCEL">
-            <h3>MICROSOFT EXCEL</h3>
-        </div>
-
-        <div class="card-curso" data-curso="POWER BI">
-            <h3>POWER BI</h3>
-        </div>
-
-        <div class="card-curso" data-curso="CONTRATACIONES CON EL ESTADO">
-            <h3>CONTRATACIONES CON EL ESTADO</h3>
-        </div>
-
-        <div class="card-curso" data-curso="ASISTENTE ADMINISTRATIVO">
-            <h3>ASISTENTE ADMINISTRATIVO</h3>
-        </div>
-
-        <div class="card-curso" data-curso="MICROSOFT WORD">
-            <h3>MICROSOFT WORD</h3>
-        </div>
-
-        <div class="card-curso" data-curso="MICROSOFT POWERPOINT">
-            <h3>MICROSOFT POWERPOINT</h3>
-        </div>
-
-        <div class="card-curso" data-curso="COMPUTACIÓN E INFORMÁTICA">
-            <h3>COMPUTACIÓN E INFORMÁTICA</h3>
-        </div>
-
-        <div class="card-curso" data-curso="SIGA">
-            <h3>SIGA</h3>
-        </div>
-
-        <div class="card-curso" data-curso="SIAF">
-            <h3>SIAF</h3>
-        </div>
-
-        <div class="card-curso" data-curso="SEACE">
-            <h3>SEACE</h3>
-        </div>
-
-        <div class="card-curso" data-curso="SIGA SIAF SEACE">
-            <h3>SIGA SIAF SEACE</h3>
-        </div>
-
-        <div class="card-curso" data-curso="AUXILIAR DE EDUCACIÓN PRIMARIA">
-            <h3>AUXILIAR DE EDUCACIÓN PRIMARIA</h3>
-        </div>
-
-        <div class="card-curso" data-curso="USO PEDAGÓGICO EN ENTORNOS VIRTUALES">
-            <h3>USO PEDAGÓGICO EN ENTORNOS VIRTUALES</h3>
-        </div>
-
-        <div class="card-curso" data-curso="INGLÉS BÁSICO">
-            <h3>INGLÉS BÁSICO</h3>
-        </div>
-
-        <div class="card-curso" data-curso="INGLÉS INTERMEDIO">
-            <h3>INGLÉS INTERMEDIO</h3>
-        </div>
-
-        <div class="card-curso" data-curso="INGLÉS AVANZADO">
-            <h3>INGLÉS AVANZADO</h3>
-        </div>
-
-        <div class="card-curso" data-curso="QUECHUA">
-            <h3>QUECHUA</h3>
-        </div>
-
-        <div class="card-curso" data-curso="DERECHO TRIBUTARIO">
-            <h3>DERECHO TRIBUTARIO</h3>
-        </div>
-
-        <div class="card-curso" data-curso="NORMAS INTERNACIONALES DE INFORMACIÓN FINANCIERA">
-            <h3>NORMAS INTERNACIONALES DE INFORMACIÓN FINANCIERA</h3>
-        </div>
-
-        <div class="card-curso" data-curso="SAP INTEGRAL">
-            <h3>SAP INTEGRAL</h3>
-        </div>
-
-        <div class="card-curso" data-curso="GESTIÓN DE TI">
-            <h3>GESTIÓN DE TI</h3>
-        </div>
-
-        <div class="card-curso" data-curso="INFRAESTRUCTURA, REDES Y SOPORTE">
-            <h3>INFRAESTRUCTURA, REDES Y SOPORTE</h3>
-        </div>
-
-        <div class="card-curso" data-curso="SEGURIDAD Y SALUD OCUPACIONAL">
-            <h3>SEGURIDAD Y SALUD OCUPACIONAL</h3>
-        </div>
-
-        <div class="card-curso" data-curso="VIOLENCIA DE GÉNERO">
-            <h3>VIOLENCIA DE GÉNERO</h3>
-        </div>
-
-        <div class="card-curso" data-curso="DERECHOS HUMANOS">
-            <h3>DERECHOS HUMANOS</h3>
-        </div>
-
-        <div class="card-curso" data-curso="CURSO ESPECIALIZADO EN ESTÉTICA">
-            <h3>CURSO ESPECIALIZADO EN ESTÉTICA</h3>
-        </div>
-
-        <div class="card-curso" data-curso="TÉCNICAS PROFESIONALES DE COCINA">
-            <h3>TÉCNICAS PROFESIONALES DE COCINA</h3>
-        </div>
 
         <p id="sinResultados" hidden>
             No encontramos cursos con ese nombre.
         </p>
 
     </div>
+    <button type="button" id="verMas" class="btn-vermas" hidden>Ver más cursos</button>
 </section>
 </main>
 
@@ -237,11 +125,16 @@
         </div>
 
         <a id="botonWhatsapp" class="btn-whatsapp" target="_blank" rel="noopener noreferrer">
-            Quiero matricularme ahora
+            Quiero matricularme por WhatsApp
         </a>
+        <a class="btn-ficha" href="matriculas.html">Llenar ficha de matrícula</a>
 
     </div>
 </div>
+
+<footer class="footer">© 2027 EducaPro</footer>
+
+<a class="wa-flotante" href="https://wa.me/51919133859?text=Hola%20EducaPro%2C%20quisiera%20informaci%C3%B3n%20sobre%20sus%20cursos" target="_blank" rel="noopener">💬 WhatsApp</a>
 
 <script>
 "use strict";
@@ -293,13 +186,12 @@ const precioActual = document.getElementById("precioActual");
 const detallePrecio = document.getElementById("detallePrecio");
 const seccionTemario = document.getElementById("seccionTemario");
 const buscador = document.getElementById("buscadorCursos");
-const tarjetas = document.querySelectorAll(".card-curso");
 const sinResultados = document.getElementById("sinResultados");
 
 let cursoActual = "";
 
 function actualizarWhatsApp() {
-    const curso = cursosInfo[cursoActual];
+    const curso = buscarInfo(cursoActual);
     let mensaje = "Hola, quiero información del curso: " + cursoActual + ".";
 
     if (curso && curso.modalidades) {
@@ -319,7 +211,7 @@ function actualizarWhatsApp() {
 }
 
 function actualizarModalidad() {
-    const curso = cursosInfo[cursoActual];
+    const curso = buscarInfo(cursoActual);
     if (!curso || !curso.modalidades) return;
 
     const modalidad = curso.modalidades[selectorModalidad.value];
@@ -335,7 +227,7 @@ function actualizarModalidad() {
 function abrirCurso(nombre) {
     cursoActual = nombre;
 
-    const curso = cursosInfo[nombre];
+    const curso = buscarInfo(nombre);
 
     tituloCurso.textContent = nombre;
     temarioCurso.replaceChildren();
@@ -397,22 +289,6 @@ function cerrarModal() {
     document.body.style.overflow = "";
 }
 
-tarjetas.forEach(tarjeta => {
-    tarjeta.setAttribute("role", "button");
-    tarjeta.setAttribute("tabindex", "0");
-
-    tarjeta.addEventListener("click", () => {
-        abrirCurso(tarjeta.dataset.curso);
-    });
-
-    tarjeta.addEventListener("keydown", evento => {
-        if (evento.key === "Enter" || evento.key === " ") {
-            evento.preventDefault();
-            abrirCurso(tarjeta.dataset.curso);
-        }
-    });
-});
-
 document.getElementById("cerrarModal").addEventListener("click", cerrarModal);
 
 modal.addEventListener("click", evento => {
@@ -427,29 +303,117 @@ document.addEventListener("keydown", evento => {
 
 selectorModalidad.addEventListener("change", actualizarModalidad);
 
-buscador.addEventListener("input", () => {
-    const texto = buscador.value
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .trim();
+// La categoría se deduce del nombre del curso (gana la primera que coincide)
+const categorias = [
+    ["Educación e idiomas", "📚", /educa|docen|pedagog|ensenanza|aprendizaje|ingles|quechua|idioma|didactic|curricul|tutoria|inicial|primaria|secundaria/],
+    ["Salud", "🩺", /salud|enfermer|farmac|nutric|psicolog|hospital|clinic|medic|auxilios|obstetri|odontolog|laboratorio|geriatr|fisioterap/],
+    ["Gestión pública", "🏛️", /public|estado|siga|siaf|seace|municipal|gubernament|contratacion|administrativ|archivo|secretari|presupuest|invierte|control interno/],
+    ["Derecho", "⚖️", /derecho|legal|penal|civil|juridic|laboral|concilia|criminal|forense|violencia|procesal/],
+    ["Finanzas y empresa", "📊", /contab|financ|tributa|niif|auditor|marketing|venta|empresa|administrac|logistic|recursos humanos|gerenc|caja|banca|negocio|almacen/],
+    ["Ingeniería y construcción", "🏗️", /ingenier|autocad|civil 3d|obra|construc|topograf|arcgis|gis|metrado|ambiental|mineri|electric|mecanic|revit|s10|sap2000|etabs/],
+    ["Tecnología", "💻", /excel|word|powerpoint|ofimatic|comput|informatic|power bi|sap|redes|program|diseno|photoshop|software|sistemas|\bti\b|digital|corel|illustrator/],
+    ["Oficios y otros", "🛠️", /./]
+];
 
-    let visibles = 0;
+const POR_PAGINA = 30;
+const sinTildes = texto => String(texto).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const grid = document.getElementById("gridCursos");
+const estado = document.getElementById("estadoCursos");
+const verMas = document.getElementById("verMas");
+let cursos = [];
+let categoriaActiva = "Todos";
+let limite = POR_PAGINA;
 
-    tarjetas.forEach(tarjeta => {
-        const nombre = tarjeta.textContent
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .toLowerCase();
+function buscarInfo(nombre) {
+    const clave = Object.keys(cursosInfo).find(c => sinTildes(c) === sinTildes(nombre));
+    return clave ? cursosInfo[clave] : null;
+}
 
-        const coincide = nombre.includes(texto);
-        tarjeta.style.display = coincide ? "" : "none";
+function crear(etiqueta, clase, texto) {
+    const el = document.createElement(etiqueta);
+    el.className = clase;
+    el.textContent = texto;
+    return el;
+}
 
-        if (coincide) visibles++;
+function mostrar() {
+    const palabras = sinTildes(buscador.value).split(/\s+/).filter(Boolean);
+    // Al escribir se busca en todo el catálogo
+    const lista = cursos.filter(c => palabras.length
+        ? palabras.every(p => c.clave.includes(p))
+        : categoriaActiva === "Todos" || c.categoria === categoriaActiva);
+
+    grid.querySelectorAll(".card-curso").forEach(t => t.remove());
+
+    lista.slice(0, limite).forEach(c => {
+        const tarjeta = crear("div", "card-curso", "");
+        tarjeta.setAttribute("role", "button");
+        tarjeta.setAttribute("tabindex", "0");
+        tarjeta.append(crear("span", "card-icono", c.icono), crear("h3", "", c.nombre), crear("span", "card-ver", "Ver detalles →"));
+        tarjeta.addEventListener("click", () => abrirCurso(c.nombre));
+        tarjeta.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirCurso(c.nombre); }
+        });
+        grid.insertBefore(tarjeta, sinResultados);
     });
 
-    sinResultados.hidden = visibles !== 0;
-});
+    sinResultados.hidden = lista.length !== 0 || cursos.length === 0;
+    verMas.hidden = lista.length <= limite;
+    estado.textContent = cursos.length ? lista.length + (lista.length === 1 ? " curso" : " cursos") : estado.textContent;
+}
+
+function crearFiltros() {
+    const filtros = document.getElementById("filtros");
+    const usadas = categorias.map(c => c[0]).filter(n => cursos.some(c => c.categoria === n));
+
+    ["Todos", ...usadas].forEach(nombre => {
+        const boton = crear("button", nombre === "Todos" ? "activo" : "", nombre);
+        boton.type = "button";
+        boton.addEventListener("click", () => {
+            categoriaActiva = nombre;
+            limite = POR_PAGINA;
+            buscador.value = "";
+            filtros.querySelectorAll("button").forEach(b => b.classList.toggle("activo", b === boton));
+            mostrar();
+        });
+        filtros.appendChild(boton);
+    });
+}
+
+buscador.addEventListener("input", () => { limite = POR_PAGINA; mostrar(); });
+verMas.addEventListener("click", () => { limite += POR_PAGINA; mostrar(); });
+
+// Los cursos vienen de la pestaña CURSOS, igual que en Matrículas
+function cargarCursos() {
+    const funcion = "recibirCatalogo_" + Date.now();
+    const script = document.createElement("script");
+
+    const fallar = () => {
+        estado.textContent = "No se pudo cargar el catálogo. Recarga la página o escríbenos por WhatsApp.";
+    };
+
+    window[funcion] = resultado => {
+        delete window[funcion];
+        if (!resultado || !resultado.success || !Array.isArray(resultado.cursos)) return fallar();
+
+        const nombres = [...new Set(resultado.cursos.map(n => String(n).trim()).filter(Boolean))];
+        cursos = nombres.map(nombre => {
+            const clave = sinTildes(nombre);
+            const [categoria, icono] = categorias.find(c => c[2].test(clave));
+            return { nombre, clave, categoria, icono };
+        });
+        if (!cursos.length) return fallar();
+
+        crearFiltros();
+        mostrar();
+    };
+
+    script.src = "https://script.google.com/macros/s/AKfycbwnbFg3n85SnxMyUhgT2_lX329aFAZDFGAMLtPOP1p9aQ8F9wU8bM9fuQDhsUTertCW/exec?action=cursos&callback=" + funcion;
+    script.onerror = fallar;
+    document.body.appendChild(script);
+}
+
+cargarCursos();
 </script>
 
 </body>

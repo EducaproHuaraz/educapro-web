@@ -13,22 +13,35 @@ details{border:1px solid #e5e9f2;border-radius:14px;margin-top:10px;overflow:hid
 .video{aspect-ratio:16/9;background:#111c33;color:#fff;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:42px;margin:10px 0}.video small{font-size:12px;opacity:.7}
 .soon{border:1px dashed #cbd5e1;border-radius:14px;padding:13px 14px;margin-top:10px;color:#6B7280}
 .back{border:0;background:none;color:#154A95;font-weight:700;padding:0;margin-bottom:10px}
-</style></head><body><div class="app"><header><span>EDUCA<em>PRO</em></span><small>Aula virtual</small></header><div class="aviso">Maqueta de prueba: no guarda datos ni tiene videos</div><main id="v"></main></div>
+.avance{display:flex;gap:16px;align-items:center}.aro{flex:none;width:86px;height:86px;border-radius:50%;display:flex;align-items:center;justify-content:center}.aro b{width:68px;height:68px;border-radius:50%;background:#0B2C5F;display:flex;align-items:center;justify-content:center;font-size:19px}
+.avance strong{display:block;font-size:26px;line-height:1.2}.seguir{background:#D4A017;color:#1f2937;margin-bottom:6px}.l:disabled{color:#9ca3af;cursor:not-allowed}summary .bar{margin:6px 0 0}.btn.sec:disabled{opacity:.5}
+</style></head><body><div class="app"><header><span>EDUCA<em>PRO</em></span><small>Aula virtual</small></header><div class="aviso">Maqueta de prueba: sin videos; tu avance queda solo en este equipo</div><main id="v"></main></div>
 <script>
 const M=[{"n": 1, "t": "Introducción a Word", "c": ["Qué es y para qué sirve un procesador de textos", "Estructura de la ventana de Word", "Creación de un nuevo documento", "Ingreso de texto en un documento en blanco", "Configuración de la hoja"]}, {"n": 2, "t": "Formatos básicos", "c": ["Formatos de Fuente", "Formatos de Párrafo", "Manejo de Estilos"]}, {"n": 3, "t": "Inserción de elementos en la hoja", "c": ["Saltos de párrafo, saltos de línea y saltos de página", "Inserción de Imágenes", "Encabezados, pies de página y numeración", "Inserción de tablas", "Inserción de gráficos", "Inserción de Formas", "Inserción de Portadas", "Inserción de SmartArt", "Inserción de Videos en Línea", "Inserción de Hipervínculos", "Inserción de Cuadros de texto y WordArt", "Inserción de Letra Capital"]}, {"n": 4, "t": "Formatos de hoja avanzados", "c": ["Marca de agua", "Color de página", "Bordes de página", "Manejo de columnas", "Saltos de sección"]}, {"n": 5, "t": "Revisión del documento", "c": ["Ortografía y Gramática", "Control de cambios", "Comparación de documentos"]}, {"n": 6, "t": "Referencias", "c": ["Tabla de contenido", "Notas al pie", "Citas y Bibliografía", "Tabla de Ilustraciones", "Índice"]}, {"n": 7, "t": "Correspondencia", "c": ["Selección de destinatarios", "Campos combinados", "Finalizar la correspondencia"]}, {"n": 8, "t": "Protección del documento", "c": ["Cifrado con contraseña", "Protección contra escritura"]}], vistas=new Set(), v=document.getElementById("v");
+try{JSON.parse(localStorage.getItem("maquetaAula")||"[]").forEach(x=>vistas.add(x))}catch{}
 const clases=M.flatMap((m,i)=>m.c.map((t,j)=>({id:i+"-"+j,mod:i,t})));
 const barra=(a,b)=>`<div class="bar"><u style="width:${Math.round(a/b*100)}%"></u></div>`;
+function guardar(){try{localStorage.setItem("maquetaAula",JSON.stringify([...vistas]))}catch{}}
+const siguiente=()=>clases.findIndex(c=>!vistas.has(c.id));
+const libre=k=>siguiente()<0||k<=siguiente();
+function marcar(id){vistas.add(id);guardar()}
+function reiniciar(){vistas.clear();guardar();curso()}
 function ir(html){v.innerHTML=html;window.scrollTo(0,0)}
 function ingreso(){ir(`<h2>Bienvenido a tu aula 🎓</h2><p>En la maqueta puedes entrar sin escribir nada.</p><p><br>DNI o carné</p><input placeholder="Tu documento"><p>Clave</p><input type="password" placeholder="Tu clave"><button class="btn" onclick="curso()">Ingresar</button>`)}
 function curso(abierto){
- const n=vistas.size,T=clases.length;
- ir(`<div class="hero"><small>CURSO ESPECIALIZADO</small><h2>Ofimática Profesional</h2>${barra(n,T)}<small>Word: ${n} de ${T} clases vistas</small></div><h2>Word</h2>`+
- M.map((m,i)=>{const h=m.c.filter((_,j)=>vistas.has(i+"-"+j)).length;
- return `<details ${abierto===i?"open":""}><summary>Módulo ${m.n}: ${m.t}<small>${h} de ${m.c.length} clases</small></summary>${m.c.map((t,j)=>`<button class="l ${vistas.has(i+"-"+j)?"ok":""}" onclick="clase('${i}-${j}')"><i>${vistas.has(i+"-"+j)?"✓":"▶"}</i>${j+1}. ${t}</button>`).join("")}</details>`}).join("")+
- `<div class="soon">📗 Excel · Próximamente</div><div class="soon">📙 PowerPoint · Próximamente</div><div class="soon">🏅 Certificado · Se activa al aprobar</div>`)}
+ const n=vistas.size,T=clases.length,pct=Math.round(n/T*100),k=siguiente(),prox=clases[k];
+ const ab=abierto??(prox?prox.mod:-1);
+ ir(`<div class="hero"><small>CURSO ESPECIALIZADO</small><h2>Ofimática Profesional</h2><div class="avance"><div class="aro" style="background:conic-gradient(#D4A017 ${pct}%,#ffffff33 0)"><b>${pct}%</b></div><div><strong>${n} de ${T}</strong>clases de Word completadas<br><small>${n<T?"Te faltan "+(T-n):"¡Completaste Word!"}</small></div></div></div>`+
+ (prox?`<button class="btn seguir" onclick="clase('${prox.id}')">▶ ${n?"Continuar":"Empezar"}: ${prox.t}</button>`:"")+`<h2>Word</h2>`+
+ M.map((m,i)=>{const h=m.c.filter((_,j)=>vistas.has(i+"-"+j)).length,cerrado=!libre(clases.findIndex(c=>c.mod===i));
+ return `<details ${ab===i?"open":""}><summary>${cerrado?"🔒 ":h===m.c.length?"✅ ":""}Módulo ${m.n}: ${m.t}<small>${h} de ${m.c.length} clases</small>${barra(h,m.c.length)}</summary>${m.c.map((t,j)=>{const id=i+"-"+j,ok=vistas.has(id),si=libre(clases.findIndex(c=>c.id===id));
+ return `<button class="l ${ok?"ok":""}" ${si?"":"disabled"} onclick="clase('${id}')"><i>${ok?"✓":si?"▶":"🔒"}</i>${j+1}. ${t}</button>`}).join("")}</details>`}).join("")+
+ `<div class="soon">📗 Excel · Próximamente</div><div class="soon">📙 PowerPoint · Próximamente</div><div class="soon">🏅 Certificado · Se activa al aprobar</div><button class="btn sec" onclick="reiniciar()">Reiniciar la prueba</button>`)}
 function clase(id){
  const k=clases.findIndex(c=>c.id===id),c=clases[k],sig=clases[k+1];
- ir(`<button class="back" onclick="curso(${c.mod})">← Volver al curso</button><p>Módulo ${M[c.mod].n}: ${M[c.mod].t}</p><h2>${c.t}</h2><div class="video">▶<small>Aquí irá tu video</small></div><p>Clase ${k+1} de ${clases.length}</p>
- <button class="btn" onclick="vistas.add('${id}');${sig?`clase('${sig.id}')`:"curso()"}">✓ Marcar como vista${sig?" y seguir":""}</button>${sig?`<button class="btn sec" onclick="clase('${sig.id}')">Siguiente sin marcar →</button>`:""}`)}
+ if(!libre(k))return curso();
+ const ok=vistas.has(id);
+ ir(`<button class="back" onclick="curso(${c.mod})">← Volver al curso</button><p>Módulo ${M[c.mod].n}: ${M[c.mod].t}</p><h2>${c.t}</h2><div class="video">▶<small>Aquí irá tu video</small></div><p>Clase ${k+1} de ${clases.length}</p>${barra(vistas.size,clases.length)}<p>${vistas.size} completadas</p>
+ <button class="btn" onclick="marcar('${id}');${sig?`clase('${sig.id}')`:"curso()"}">${ok?"Siguiente clase →":"✓ Marcar como completada y seguir"}</button>`)}
 ingreso();
 </script></body></html>
